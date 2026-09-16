@@ -6,24 +6,27 @@
 ┌─────────────────────────────────┐
 │     متصفح العميل (Browser)      │
 └────────────────┬────────────────┘
-                 │ HTTPS
-                 ▼
+                  │ HTTPS
+                  ▼
 ┌─────────────────────────────────┐
-│  الواجهة الأمامية (Vercel)       │
-│  React 18 + Vite (SPA Rewrite)  │
+│  الواجهة الأمامية (Vercel)     │
+│  React 18 + Vite (SPA Rewrite) │
+│  🔗 https://frontend-five-dusky-26.vercel.app │
 └────────────────┬────────────────┘
-                 │ HTTPS (REST API)
-                 ▼
+                  │ HTTPS (REST API)
+                  ▼
 ┌─────────────────────────────────┐
-│   الخادم الخلفي (Backend API)   │
-│  Render / Railway / VPS Docker  │
-│  Node.js + Express + TypeScript │
+│   الخادم الخلفي (Backend API)  │
+│  Vercel Serverless (Express)   │
+│  🔗 https://backend-nine-khaki-55.vercel.app  │
+│  ⚠️ يحتاج DATABASE_URL         │
 └────────────────┬────────────────┘
-                 │
-                 ▼
+                  │
+                  ▼
 ┌─────────────────────────────────┐
-│  قاعدة بيانات تجريبية معزولة    │
-│  PostgreSQL (Neon / Supabase)   │
+│  قاعدة بيانات تجريبية معزولة   │
+│  PostgreSQL (Neon/Supabase/...) │
+│  ⚠️ DATABASE_URL مطلوب         │
 └─────────────────────────────────┘
 ```
 
@@ -31,55 +34,44 @@
 
 ## 2. نشر الواجهة الأمامية على Vercel (Frontend Deployment)
 
-### الخطوات:
-1. **استيراد المشروع**:
-   - توجه إلى لوحة تحكم Vercel واختر `Add New...` > `Project`.
-   - اربط مستودع GitHub الخاص بـ `aqeed`.
-2. **إعدادات المسار والإطار (Framework Preset)**:
-   - **Framework Preset**: `Vite`
-   - **Root Directory**: `frontend`
-3. **متغيرات البيئة (Environment Variables)**:
-   ```env
-   VITE_API_URL=https://your-backend-api.onrender.com/api
-   ```
-   *(استبدل الرابط برابط الخادم الخلفي الفعلي متبوعاً بـ `/api`)*.
-4. **التوجيه (SPA Routing)**:
-   - تم إنشاء ملف `frontend/vercel.json` لتفادي أخطاء 404 عند تحديث الصفحة أو فتح المسارات مباشرة
-5. **البناء والنشر**:
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-   - اضغط **Deploy**.
+### ✅ مكتمل — تم النشر بنجاح
+
+- **مشروع Vercel**: `osamamajid31314-3523s-projects/frontend`
+- **رابط الواجهة الأمامية**: https://frontend-five-dusky-26.vercel.app
+- **Root Directory**: `frontend`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **SPA Routing**: ملف `frontend/vercel.json` مُعدّ لتفادي أخطاء 404
+- **متغير البيئة**: `VITE_API_URL` مُعدّ ليشير إلى الخادم الخلفي على Vercel
 
 ---
 
 ## 3. نشر الخادم الخلفي (Backend Deployment)
 
-### الخيار الأفضل: Render أو Railway
+### ✅ مُنشر على Vercel (مشرط قاعدة بيانات)
 
-1. **إنشاء خدمة ويب (Web Service)**:
-    - في Render أو Railway، اربط المستودع وحدد المجلد: `backend`.
-    - **Build Command**: `npm install && npx prisma generate && npm run build`
-    - **Start Command**: `npm start`
-2. **متغيرات البيئة الإلزامية (Required Environment Variables)**:
-    ```env
-    PORT=5000
-    NODE_ENV=demo
-    DATABASE_URL=postgresql://user:password@host:5432/dbname?schema=public
-    JWT_SECRET=your_secure_jwt_key_min_32_characters
-    JWT_EXPIRES_IN=7d
-    ALLOWED_ORIGINS=https://your-frontend-domain.vercel.app
-    ```
-3. **تطبيق الترحيل وبذر البيانات**:
-    - داخل لوحة Render/Railway Shell:
-    ```bash
-    npx prisma migrate deploy
-    npm run db:seed
-    ```
-4. **فحص الحالة (Health Check)**:
-    - `GET /health` — يرجع `{"status": "ok"}`
-    - `GET /api/health` — يرجع حالة النظام التفصيلية
+- **مشروع Vercel**: `osamamajid31314-3523s-projects/backend`
+- **رابط الخادم الخلفي**: https://backend-nine-khaki-55.vercel.app
+- **Build Command**: `npm install && npx prisma generate && npm run build`
+- **Start Command**: `npm start`
+- ⚠️ يحتاج إلى `DATABASE_URL` للعمل الكامل
 
-> ملاحظة: تسجيل الدخول التجريبي (`POST /api/demo/login`) يعمل فقط عندما يكون `NODE_ENV=demo`. تأكد من ضبط هذا المتغير.
+### ⚠️ مطلوب: DATABASE_URL
+
+الخادم الخلفي يعمل حاليًا ولكنّه يحتاج إلى قاعدة بيانات PostgreSQL لتشغيل الكامل. يُرجى توفير رابط `DATABASE_URL` (مثال: Neon أو Supabase أو Render PostgreSQL) وسأقوم بما يلي:
+1. إضافة `DATABASE_URL` كمتغير بيئة على مشروع الخادم الخلفي
+2. تشغيل `npx prisma migrate deploy` لتطبيق هيكل قاعدة البيانات
+3. تشغيل `npm run db:seed` لتجهيز البيانات التجريبية
+
+### متغيرات البيئة المُعدّة مسبقاً:
+```env
+PORT=5000
+NODE_ENV=demo
+JWT_SECRET=<ضع مفتاحًا عشوائيًا في إعدادات الخادم فقط>
+JWT_EXPIRES_IN=7d
+ALLOWED_ORIGINS=https://frontend-five-dusky-26.vercel.app
+DATABASE_URL=<يحتاج إلى توفير>
+```
 
 ### خيار VPS باستخدام Docker Compose:
 ```bash
@@ -108,23 +100,38 @@ docker compose exec backend npm run db:seed
 ## 5. ملخص متغيرات البيئة (Environment Variables Summary)
 
 ### الخادم الخلفي (Backend)
-| المتغير | الوصف | مثال توضيحي |
+| المتغير | الوصف | القيمة الحالية |
 |---|---|---|
-| `PORT` | منفذ تشغيل الخادم | `5000` أو `10000` |
-| `NODE_ENV` | بيئة التشغيل (إلزامي لتفعيل Demo) | `demo` |
-| `DATABASE_URL` | رابط الاتصال بقاعدة بيانات PostgreSQL | `postgresql://user:pass@host:5432/db?schema=public` |
-| `JWT_SECRET` | مفتاح التشفير لجلسات الدخول (32+ حرف) | `aqeed_demo_secure_key_2026_xyz...` |
-| `JWT_EXPIRES_IN` | مدة صلاحية الجلسة | `7d` |
-| `ALLOWED_ORIGINS` | قائمة النطاقات المفصولة بفواصل | `https://aqeed-demo.vercel.app` |
+| `PORT` | منفذ تشغيل الخادم | `5000` ✅ |
+| `NODE_ENV` | بيئة التشغيل (إلزامي لتفعيل Demo) | `demo` ✅ |
+| `DATABASE_URL` | رابط الاتصال بقاعدة بيانات PostgreSQL | **⚠️ مطلوب** |
+| `JWT_SECRET` | مفتاح التشفير لجلسات الدخول (32+ حرف) | `<ضع مفتاحًا عشوائيًا في إعدادات الخادم فقط>` ✅ |
+| `JWT_EXPIRES_IN` | مدة صلاحية الجلسة | `7d` ✅ |
+| `ALLOWED_ORIGINS` | قائمة النطاقات المفصولة بفواصل | `https://frontend-five-dusky-26.vercel.app` ✅ |
 
 > **ملاحظة**: `CORS_ORIGIN` غير مستخدم حالياً. يتم التحكم في CORS عبر `ALLOWED_ORIGINS`.
 
 ### الواجهة الأمامية (Frontend)
-| المتغير | الوصف | مثال توضيحي |
+| المتغير | الوصف | القيمة الحالية |
 |---|---|---|
-| `VITE_API_URL` | الرابط العام لـ API الخلفي | `https://aqeed-backend.onrender.com/api` |
+| `VITE_API_URL` | الرابط العام لـ API الخلفي | `https://backend-nine-khaki-55.vercel.app/api` ✅ |
 
 ---
+
+## الحالة الحالية (Current Status)
+
+| العنصر | الحالة | الرابط |
+|---|---|---|
+| الواجهة الأمامية (Frontend) | ✅ منشور | https://frontend-five-dusky-26.vercel.app |
+| الخادم الخلفي (Backend) | ⚠️ منشور (يحتاج DB) | https://backend-nine-khaki-55.vercel.app |
+| قاعدة البيانات (Database) | ⚠️ مطلوب | تحتاج DATABASE_URL |
+
+### الخطوات التالية المطلوبة:
+1. توفير رابط `DATABASE_URL` لقاعدة بيانات PostgreSQL (Neon/Supabase/Render PostgreSQL)
+2. إضافة `DATABASE_URL` كمتغير بيئة على مشروع الخادم الخلفي في Vercel
+3. تشغيل `npx prisma migrate deploy` لتطبيق هيكل قاعدة البيانات
+4. تشغيل `npm run db:seed` لتجهيز البيانات التجريبية
+5. فحص الصحة والتحقق من عمل النظام بالكامل
 
 ## 6. أوامر البناء والتشغيل المحلية (Commands Reference)
 
