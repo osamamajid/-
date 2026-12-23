@@ -4,6 +4,16 @@ import { AuditService } from './audit.service';
 import { Request } from 'express';
 import { validateAndNormalizeContractValues } from '../utils/contractValue.utils';
 import { buildContractSnapshot, getDefaultTemplate, parseFieldsSnapshot } from '../utils/contractSnapshot.utils';
+import { expiringContractsWhere } from '../utils/contractQueries.utils';
+import { contractFingerprint } from '../utils/contractFingerprint.utils';
+import { canChangeStatus, isApprovedStatus, statusOnSave } from '../utils/contractStatus.utils';
+import { userHasPermission } from '../utils/permission.utils';
+import { PaymentService } from './payment.service';
+import { AttachmentService } from './attachment.service';
+
+const isApprover = (req?: Request) => userHasPermission(req?.user, 'contracts:approve');
+const approvalStamp = (status: string, req?: Request) =>
+  isApprovedStatus(status) ? { approvedById: req?.user?.userId, approvedAt: new Date(), rejectionReason: null } : {};
 
 export class ContractService {
   static async getContracts(query: {
@@ -78,16 +88,8 @@ export class ContractService {
 
     // فلترة العقود التي ستنتهي قريباً
     if (query.expiringWithinDays) {
-      const days = parseInt(query.expiringWithinDays, 10);
-      const now = new Date();
-      const futureDate = new Date();
-      futureDate.setDate(now.getDate() + days);
-
-      where.endDate = {
-        gte: now,
-        lte: futureDate,
-      };
-      where.status = 'ACTIVE';
+      const { endDate, status, renewals } = expiringContractsWhere(parseInt(query.expiringWithinDays, 10) || 0);
+      Object.assign(where, { endDate, status, renewals });
     }
 
     const [contracts, total] = await Promise.all([
@@ -148,6 +150,12 @@ export class ContractService {
             username: true,
           },
         },
+        approvedBy: { select: { fullName: true } },
+        renewedFrom: { select: { id: true, contractNumber: true } },
+        renewals: {
+          where: { deletedAt: null, status: { not: 'CANCELLED' } },
+          select: { id: true, contractNumber: true, status: true },
+        },
         values: {
           include: {
             field: true,
@@ -178,8 +186,16 @@ export class ContractService {
       if (f.value !== null) valuesMap[f.fieldKey] = f.value;
     });
 
+    const [installments, attachments] = await Promise.all([
+      PaymentService.getSchedule(id),
+      AttachmentService.list(id),
+    ]);
+
     return {
       ...rest,
+      installments,
+      attachments,
+      fingerprint: contractFingerprint({ ...rest, termsAndConditions: terms, valuesMap }),
       values,
       termsAndConditions: terms,
       fields: fields.map(({ value, ...f }) => ({
@@ -195,6 +211,7 @@ export class ContractService {
     const contractNumber = await generateNextContractNumber();
     const template = await getDefaultTemplate(data.contractTypeId);
     const normalizedValues = validateAndNormalizeContractValues(data.values, template?.fields || []);
+    const status = statusOnSave(data.status || 'ACTIVE', await isApprover(req));
 
     const contract = await prisma.contract.create({
       data: {
@@ -205,7 +222,8 @@ export class ContractService {
         issueDate: data.issueDate ? new Date(data.issueDate) : new Date(),
         startDate: new Date(data.startDate),
         endDate: data.endDate ? new Date(data.endDate) : null,
-        status: data.status || 'ACTIVE',
+        status,
+        ...approvalStamp(status, req),
         totalAmount: Number(data.totalAmount) || 0,
         paymentMethod: data.paymentMethod || 'CASH',
         notes: data.notes || null,
@@ -249,6 +267,10 @@ export class ContractService {
     if (!existing || existing.deletedAt) {
       throw new Error('العقد غير موجود');
     }
+    if (existing.status !== 'DRAFT') {
+      throw new Error('لا يمكن تعديل العقد إلا إذا كان في حالة المسودة');
+    }
+    const status = statusOnSave(data.status ?? existing.status, await isApprover(req));
 
     const targetTypeId = data.contractTypeId || existing.contractTypeId;
     const typeChanged = targetTypeId !== existing.contractTypeId;
@@ -280,7 +302,9 @@ export class ContractService {
         issueDate: data.issueDate ? new Date(data.issueDate) : existing.issueDate,
         startDate: data.startDate ? new Date(data.startDate) : existing.startDate,
         endDate: data.endDate !== undefined ? (data.endDate ? new Date(data.endDate) : null) : existing.endDate,
-        status: data.status ?? existing.status,
+        status,
+        ...(status !== 'DRAFT' ? { rejectionReason: null } : {}),
+        ...approvalStamp(status, req),
         totalAmount: data.totalAmount !== undefined ? Number(data.totalAmount) : existing.totalAmount,
         paymentMethod: data.paymentMethod ?? existing.paymentMethod,
         notes: data.notes !== undefined ? data.notes : existing.notes,
@@ -322,25 +346,105 @@ export class ContractService {
     return this.getContractById(id);
   }
 
-  static async updateStatus(id: string, status: string, req?: Request) {
+  static async updateStatus(id: string, status: string, reason?: string | null, req?: Request) {
     const contract = await prisma.contract.findUnique({ where: { id } });
     if (!contract || contract.deletedAt) throw new Error('العقد غير موجود');
 
-    const updated = await prisma.contract.update({
-      where: { id },
-      data: { status },
+    const approver = await isApprover(req);
+    if (!canChangeStatus(contract.status, status, approver)) {
+      throw new Error(
+        status === 'ACTIVE' && !approver
+          ? 'اعتماد العقد من صلاحية المدير، أرسله للاعتماد'
+          : 'لا يمكن نقل العقد إلى هذه الحالة'
+      );
+    }
+
+    const wasApproved = isApprovedStatus(contract.status);
+    const returned = contract.status === 'PENDING_APPROVAL' && status === 'DRAFT';
+    // الشرط على الحالة السابقة يمنع قرارين متعارضين في اللحظة نفسها
+    const { count } = await prisma.contract.updateMany({
+      where: { id, status: contract.status },
+      data: {
+        status,
+        rejectionReason: returned ? reason || null : null,
+        ...(isApprovedStatus(status) && !wasApproved ? approvalStamp(status, req) : {}),
+        ...(isApprovedStatus(status) ? {} : { approvedById: null, approvedAt: null }),
+      },
     });
+    if (count === 0) throw new Error('تغيّرت حالة العقد قبل قليل، حدّث الصفحة');
 
     await AuditService.log({
       userId: req?.user?.userId,
       action: 'CONTRACT_STATUS_CHANGE',
       entity: 'Contract',
       entityId: id,
-      details: { previousStatus: contract.status, newStatus: status },
+      details: { previousStatus: contract.status, newStatus: status, reason: reason || undefined },
       req,
     });
 
-    return updated;
+    return this.getContractById(id);
+  }
+
+  static async isPrintable(id: unknown) {
+    if (typeof id !== 'string') return false;
+    const contract = await prisma.contract.findUnique({ where: { id }, select: { status: true, deletedAt: true } });
+    return !!contract && !contract.deletedAt && isApprovedStatus(contract.status);
+  }
+
+  // العقد المجدد ينسخ بنود الأصل وقيمه هو، لا النموذج الحالي، ويبدأ مسودة للمراجعة
+  static async renewContract(
+    id: string,
+    data: { startDate: string; endDate?: string | null; totalAmount: number },
+    req?: Request
+  ) {
+    const original = await prisma.contract.findUnique({
+      where: { id },
+      include: {
+        values: { include: { field: true } },
+        renewals: { where: { deletedAt: null, status: { not: 'CANCELLED' } }, select: { contractNumber: true } },
+      },
+    });
+    if (!original || original.deletedAt) throw new Error('العقد غير موجود');
+    if (!isApprovedStatus(original.status)) throw new Error('لا يُجدد إلا عقد معتمد أو منتهي');
+    if (original.renewals.length > 0) {
+      throw new Error(`هذا العقد مجدد بالفعل بالعقد ${original.renewals[0].contractNumber}`);
+    }
+
+    const snapshot =
+      original.termsSnapshot !== null && original.fieldsSnapshot !== null
+        ? { termsSnapshot: original.termsSnapshot, fieldsSnapshot: original.fieldsSnapshot }
+        : buildContractSnapshot(
+            await getDefaultTemplate(original.contractTypeId),
+            Object.fromEntries(original.values.map((v) => [v.field.fieldKey, v.value]))
+          );
+
+    const renewed = await prisma.contract.create({
+      data: {
+        contractNumber: await generateNextContractNumber(),
+        contractTypeId: original.contractTypeId,
+        customerId: original.customerId,
+        createdById: req?.user?.userId || '',
+        startDate: new Date(data.startDate),
+        endDate: data.endDate ? new Date(data.endDate) : null,
+        status: 'DRAFT',
+        totalAmount: data.totalAmount,
+        paymentMethod: original.paymentMethod,
+        notes: original.notes,
+        renewedFromId: original.id,
+        ...snapshot,
+        values: { create: original.values.map((v) => ({ fieldId: v.fieldId, value: v.value })) },
+      },
+    });
+
+    await AuditService.log({
+      userId: req?.user?.userId,
+      action: 'CONTRACT_RENEW',
+      entity: 'Contract',
+      entityId: renewed.id,
+      details: { contractNumber: renewed.contractNumber, renewedFrom: original.contractNumber },
+      req,
+    });
+    return this.getContractById(renewed.id);
   }
 
   static async archiveContract(id: string, req?: Request) {
@@ -406,61 +510,26 @@ export class ContractService {
     return { message: 'تم حذف العقد مؤقتاً بنجاح' };
   }
 
+  // القوائم متداخلة: عقد ينتهي خلال 7 أيام يظهر أيضاً في 15 و30
   static async getExpiringAlerts() {
-    const now = new Date();
-    const in7Days = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-    const in15Days = new Date(now.getTime() + 15 * 24 * 60 * 60 * 1000);
-    const in30Days = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
-
-    const baseWhere = {
-      deletedAt: null,
-      isArchived: false,
-      status: 'ACTIVE',
-    };
-
-    const [expiring7Days, expiring15Days, expiring30Days] = await Promise.all([
+    const list = (days: number) =>
       prisma.contract.findMany({
-        where: {
-          ...baseWhere,
-          endDate: { gte: now, lte: in7Days },
-        },
+        where: expiringContractsWhere(days),
         include: {
           customer: { select: { fullName: true, phone: true } },
           contractType: { select: { name: true, code: true } },
         },
         orderBy: { endDate: 'asc' },
-      }),
-      prisma.contract.findMany({
-        where: {
-          ...baseWhere,
-          endDate: { gte: now, lte: in15Days },
-        },
-        include: {
-          customer: { select: { fullName: true, phone: true } },
-          contractType: { select: { name: true, code: true } },
-        },
-        orderBy: { endDate: 'asc' },
-      }),
-      prisma.contract.findMany({
-        where: {
-          ...baseWhere,
-          endDate: { gte: now, lte: in30Days },
-        },
-        include: {
-          customer: { select: { fullName: true, phone: true } },
-          contractType: { select: { name: true, code: true } },
-        },
-        orderBy: { endDate: 'asc' },
-      }),
-    ]);
+      });
+    const [list7, list15, list30] = await Promise.all([list(7), list(15), list(30)]);
 
     return {
-      count7: expiring7Days.length,
-      count15: expiring15Days.length,
-      count30: expiring30Days.length,
-      list7: expiring7Days,
-      list15: expiring15Days,
-      list30: expiring30Days,
+      count7: list7.length,
+      count15: list15.length,
+      count30: list30.length,
+      list7,
+      list15,
+      list30,
     };
   }
 }

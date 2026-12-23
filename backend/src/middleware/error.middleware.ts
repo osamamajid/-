@@ -10,6 +10,10 @@ export const errorHandler = (
 ) => {
   console.error('💥 Unhandled Error:', err);
 
+  if (err.type === 'entity.too.large') {
+    return sendError(res, 'حجم الملف أكبر من المسموح (4 ميغابايت)', 413);
+  }
+
   const statusCode = err.statusCode || 500;
   const message = err.message || 'حدث خطأ غير متوقع في الخادم، يرجى المحاولة لاحقاً';
 

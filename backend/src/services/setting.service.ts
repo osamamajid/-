@@ -1,6 +1,7 @@
 import prisma from '../config/prisma';
 import { AuditService } from './audit.service';
 import { Request } from 'express';
+import { ReminderService } from './reminder.service';
 
 export class SettingService {
   static async getSettings() {
@@ -12,6 +13,7 @@ export class SettingService {
     return {
       settingsList: settings,
       settingsMap: map,
+      whatsappConfigured: ReminderService.isConfigured(),
     };
   }
 

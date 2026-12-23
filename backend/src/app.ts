@@ -7,6 +7,8 @@ import { errorHandler } from './middleware/error.middleware';
 import { apiLimiter } from './middleware/rateLimiter.middleware';
 import { sendError, sendSuccess } from './utils/response.utils';
 import { demoProtection } from './middleware/demo.middleware';
+import { ReminderService } from './services/reminder.service';
+import { officeHour } from './utils/date.utils';
 
 const app = express();
 
@@ -35,7 +37,7 @@ app.use(cors({
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-File-Name', 'X-File-Kind'],
   maxAge: 86400,
 }));
 
@@ -84,6 +86,14 @@ if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   ======================================================
     `);
   });
+
+  // خادم دائم التشغيل: محاولة كل ساعة بعد التاسعة صباحاً، والإرسال نفسه لا يتكرر في اليوم
+  if (ReminderService.isConfigured()) {
+    setInterval(() => {
+      if (officeHour() < 9) return;
+      ReminderService.sendDailyDigest().catch((error) => console.error('Daily digest failed:', error.message));
+    }, 60 * 60 * 1000);
+  }
 }
 
 export default app;

@@ -53,8 +53,8 @@ export class ContractController {
 
   static async updateStatus(req: Request, res: Response, next: NextFunction) {
     try {
-      const { status } = req.body;
-      const contract = await ContractService.updateStatus(req.params.id, status, req);
+      const { status, reason } = req.body;
+      const contract = await ContractService.updateStatus(req.params.id, status, reason, req);
       return sendSuccess(res, contract, 'تم تغيير حالة العقد بنجاح');
     } catch (error: any) {
       return sendError(res, error.message || 'فشل تغيير حالة العقد', 400);
@@ -100,6 +100,9 @@ export class ContractController {
   static async logPdfExport(req: Request, res: Response, next: NextFunction) {
     try {
       const { contractId, contractNumber } = req.body;
+      if (!(await ContractService.isPrintable(contractId))) {
+        return sendError(res, 'لا يُطبع العقد قبل اعتماده', 403);
+      }
       await AuditService.log({
         userId: req.user?.userId,
         action: 'PDF_EXPORT_OR_PRINT',

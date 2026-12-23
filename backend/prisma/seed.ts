@@ -68,6 +68,7 @@ async function main() {
     { code: 'contracts:edit', name: 'تعديل عقد', module: 'contracts' },
     { code: 'contracts:delete', name: 'حذف عقد', module: 'contracts' },
     { code: 'contracts:archive', name: 'أرشفة واستعادة العقود', module: 'contracts' },
+    { code: 'contracts:approve', name: 'اعتماد العقود وإلغاء الدفعات', module: 'contracts' },
     { code: 'contracts:print', name: 'معاينة وطباعة وتصدير PDF', module: 'contracts' },
     // Templates
     { code: 'templates:manage', name: 'إدارة أنواع وقوالب العقود والحقول', module: 'templates' },
@@ -119,7 +120,7 @@ async function main() {
     // Demo permissions - allow viewing and creating but NOT deleting, archiving, or admin actions
     if ([
       'customers:view', 'customers:create', 'customers:edit',
-      'contracts:view', 'contracts:create', 'contracts:edit', 'contracts:print',
+      'contracts:view', 'contracts:create', 'contracts:edit', 'contracts:print', 'contracts:approve',
       'reports:view'
     ].includes(perm.code)) {
       await prisma.rolePermission.upsert({
@@ -321,20 +322,19 @@ async function main() {
     createdTypes[cType.code] = typeRecord;
 
     // Create or update default template
-    const template = await prisma.contractTemplate.upsert({
-      where: { id: `template-${cType.code.toLowerCase()}` },
-      update: {
-        name: `نموذج ${cType.name} القياسي`,
-        termsAndConditions: cType.terms
-      },
-      create: {
-        id: `template-${cType.code.toLowerCase()}`,
-        contractTypeId: typeRecord.id,
-        name: `نموذج ${cType.name} القياسي`,
-        termsAndConditions: cType.terms,
-        isDefault: true
-      }
+    const templateData = {
+      name: `نموذج ${cType.name} القياسي`,
+      termsAndConditions: cType.terms
+    };
+    const existingTemplate = await prisma.contractTemplate.findFirst({
+      where: { contractTypeId: typeRecord.id, isDefault: true },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }]
     });
+    const template = existingTemplate
+      ? await prisma.contractTemplate.update({ where: { id: existingTemplate.id }, data: templateData })
+      : await prisma.contractTemplate.create({
+          data: { ...templateData, contractTypeId: typeRecord.id, isDefault: true }
+        });
 
     // Create Fields
     for (const f of cType.fields) {
@@ -533,7 +533,8 @@ async function main() {
 
     // Populate some dynamic contract values based on type
     const template = await prisma.contractTemplate.findFirst({
-      where: { contractTypeId: c.contractTypeId },
+      where: { contractTypeId: c.contractTypeId, isDefault: true },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       include: { fields: true }
     });
 

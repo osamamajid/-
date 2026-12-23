@@ -54,6 +54,8 @@ model User {
   mustChangePassword Boolean    @default(false)
   tokenVersion       Int        @default(0)
   createdContracts   Contract[] @relation("ContractCreator")
+  approvedContracts  Contract[] @relation("ContractApprover")
+  receivedPayments   Payment[]
   auditLogs          AuditLog[]
   createdAt          DateTime   @default(now())
   updatedAt          DateTime   @updatedAt
@@ -128,28 +130,38 @@ model ContractField {
 }
 
 model Contract {
-  id             String          @id @default(uuid())
-  contractNumber String          @unique
-  contractTypeId String
-  contractType   ContractType    @relation(fields: [contractTypeId], references: [id])
-  customerId     String
-  customer       Customer        @relation(fields: [customerId], references: [id])
-  createdById    String
-  createdBy      User            @relation("ContractCreator", fields: [createdById], references: [id])
-  issueDate      DateTime        @default(now())
-  startDate      DateTime
-  endDate        DateTime?
-  status         String          @default("ACTIVE")
-  totalAmount    Float           @default(0.0)
-  paymentMethod  String          @default("CASH")
-  notes          String?
-  termsSnapshot  String?
-  fieldsSnapshot String?
-  isArchived     Boolean         @default(false)
-  deletedAt      DateTime?
-  values         ContractValue[]
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
+  id              String               @id @default(uuid())
+  contractNumber  String               @unique
+  contractTypeId  String
+  contractType    ContractType         @relation(fields: [contractTypeId], references: [id])
+  customerId      String
+  customer        Customer             @relation(fields: [customerId], references: [id])
+  createdById     String
+  createdBy       User                 @relation("ContractCreator", fields: [createdById], references: [id])
+  issueDate       DateTime             @default(now())
+  startDate       DateTime
+  endDate         DateTime?
+  status          String               @default("ACTIVE")
+  totalAmount     Float                @default(0.0)
+  paymentMethod   String               @default("CASH")
+  notes           String?
+  termsSnapshot   String?
+  fieldsSnapshot  String?
+  isArchived      Boolean              @default(false)
+  deletedAt       DateTime?
+  verifyToken     String               @unique @default(uuid())
+  approvedById    String?
+  approvedBy      User?                @relation("ContractApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  approvedAt      DateTime?
+  rejectionReason String?
+  renewedFromId   String?
+  renewedFrom     Contract?            @relation("ContractRenewal", fields: [renewedFromId], references: [id], onDelete: SetNull)
+  renewals        Contract[]           @relation("ContractRenewal")
+  values          ContractValue[]
+  installments    Installment[]
+  attachments     ContractAttachment[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
 
   @@index([contractNumber])
   @@index([customerId])
@@ -157,7 +169,70 @@ model Contract {
   @@index([status])
   @@index([startDate, endDate])
   @@index([isArchived, deletedAt])
+  @@index([renewedFromId])
   @@map("contracts")
+}
+
+model Installment {
+  id         String    @id @default(uuid())
+  contractId String
+  contract   Contract  @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  sequence   Int
+  dueDate    DateTime
+  amount     Float
+  payments   Payment[]
+  createdAt  DateTime  @default(now())
+
+  @@unique([contractId, sequence])
+  @@index([dueDate])
+  @@map("installments")
+}
+
+// لا تُحذف دفعة مسجلة: تُلغى مع حفظ وقت الإلغاء وسببه
+model Payment {
+  id            String      @id @default(uuid())
+  installmentId String
+  installment   Installment @relation(fields: [installmentId], references: [id], onDelete: Cascade)
+  amount        Float
+  paidAt        DateTime
+  method        String      @default("CASH")
+  note          String?
+  receivedById  String?
+  receivedBy    User?       @relation(fields: [receivedById], references: [id], onDelete: SetNull)
+  voidedAt      DateTime?
+  voidReason    String?
+  createdAt     DateTime    @default(now())
+
+  @@index([installmentId])
+  @@index([paidAt])
+  @@map("payments")
+}
+
+model ContractAttachment {
+  id         String   @id @default(uuid())
+  contractId String
+  contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  kind       String
+  fileName   String
+  mimeType   String
+  size       Int
+  data       Bytes
+  createdAt  DateTime @default(now())
+
+  @@index([contractId])
+  @@map("contract_attachments")
+}
+
+// تذكير واحد لكل هدف في اليوم، يدوي أو آلي
+model ReminderLog {
+  id        String   @id @default(uuid())
+  kind      String
+  targetId  String
+  day       String
+  createdAt DateTime @default(now())
+
+  @@unique([kind, targetId, day])
+  @@map("reminder_logs")
 }
 
 model ContractValue {

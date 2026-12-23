@@ -1,4 +1,5 @@
 import prisma from '../config/prisma';
+import { expiringContractsWhere } from '../utils/contractQueries.utils';
 
 export class DashboardService {
   static async getStats() {
@@ -9,11 +10,6 @@ export class DashboardService {
 
     // بداية الشهر الحالي
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
-    // حدود انتهاء العقود
-    const in7Days = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-    const in15Days = new Date(now.getTime() + 15 * 24 * 60 * 60 * 1000);
-    const in30Days = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
 
     const baseContractWhere = {
       deletedAt: null,
@@ -27,6 +23,7 @@ export class DashboardService {
       activeContracts,
       expiredContracts,
       draftContracts,
+      pendingApproval,
       totalCustomers,
       expiring7DaysCount,
       expiring15DaysCount,
@@ -65,28 +62,11 @@ export class DashboardService {
           status: 'DRAFT',
         },
       }),
+      prisma.contract.count({ where: { ...baseContractWhere, status: 'PENDING_APPROVAL' } }),
       prisma.customer.count(),
-      prisma.contract.count({
-        where: {
-          ...baseContractWhere,
-          status: 'ACTIVE',
-          endDate: { gte: now, lte: in7Days },
-        },
-      }),
-      prisma.contract.count({
-        where: {
-          ...baseContractWhere,
-          status: 'ACTIVE',
-          endDate: { gte: now, lte: in15Days },
-        },
-      }),
-      prisma.contract.count({
-        where: {
-          ...baseContractWhere,
-          status: 'ACTIVE',
-          endDate: { gte: now, lte: in30Days },
-        },
-      }),
+      prisma.contract.count({ where: expiringContractsWhere(7) }),
+      prisma.contract.count({ where: expiringContractsWhere(15) }),
+      prisma.contract.count({ where: expiringContractsWhere(30) }),
       prisma.contractType.findMany({
         select: {
           id: true,
@@ -133,6 +113,7 @@ export class DashboardService {
         activeContracts,
         expiredContracts,
         draftContracts,
+        pendingApproval,
         totalCustomers,
         activeTotalRevenue: sumResult._sum.totalAmount || 0,
         expiringSoon: {

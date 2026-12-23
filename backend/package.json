@@ -7,6 +7,7 @@
     "dev": "tsx watch src/app.ts",
     "build": "npx prisma generate && tsc",
     "start": "node dist/app.js",
+    "test": "tsx --test test/features.test.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
