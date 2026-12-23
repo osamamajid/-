@@ -31,9 +31,10 @@
   <path d="M111 188C122 180 133 176 146 176C159 176 172 181 183 190" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
 
   <g>
-    <text x="280" y="122" fill="#0F172A" font-size="86" font-weight="700" font-family="Segoe UI, Arial, sans-serif" letter-spacing="-2">Aqeed</text>
-    <text x="286" y="164" fill="#123B66" font-size="24" font-weight="600" font-family="Segoe UI, Arial, sans-serif" letter-spacing="3">DIGITAL CONTRACTS</text>
+    <text x="280" y="122" fill="#0F172A" font-size="80" font-weight="700" font-family="'Cairo', 'Segoe UI', Arial, sans-serif">ميثاق</text>
+    <text x="480" y="122" fill="#123B66" font-size="62" font-weight="700" font-family="'Segoe UI', Arial, sans-serif" letter-spacing="3">MITHAQ</text>
+    <text x="286" y="164" fill="#123B66" font-size="24" font-weight="600" font-family="'Segoe UI', Arial, sans-serif" letter-spacing="3">DIGITAL CONTRACTS</text>
     <line x1="286" y1="176" x2="610" y2="176" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round"/>
-    <text x="286" y="214" fill="#5B6B82" font-size="22" font-weight="500" font-family="Segoe UI, Arial, sans-serif" letter-spacing="1">عقود ذكية • توقيع إلكتروني • وثوقية</text>
+    <text x="286" y="214" fill="#5B6B82" font-size="22" font-weight="500" font-family="'Cairo', 'Segoe UI', Arial, sans-serif" letter-spacing="1">عقود ذكية • توقيع إلكتروني • وثوقية</text>
   </g>
 </svg>

@@ -114,6 +114,11 @@ export class UserService {
       isActive: data.isActive !== undefined ? data.isActive : existing.isActive,
     };
 
+    // تعطيل الحساب ينهي كل جلساته المفتوحة
+    if (existing.isActive && updateData.isActive === false) {
+      updateData.tokenVersion = { increment: 1 };
+    }
+
     if (data.password) {
       updateData.passwordHash = await hashPassword(data.password);
     }
@@ -156,7 +161,12 @@ export class UserService {
 
     const updated = await prisma.user.update({
       where: { id },
-      data: { isActive: !user.isActive },
+      data: {
+        isActive: !user.isActive,
+        // تعطيل الحساب ينهي كل جلساته المفتوحة
+        ...(user.isActive ? { tokenVersion: { increment: 1 } } : {}),
+      },
+      select: { id: true, username: true, email: true, fullName: true, phone: true, isActive: true },
     });
 
     await AuditService.log({

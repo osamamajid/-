@@ -55,7 +55,7 @@ app.get('/health', (req, res) => {
 app.get('/api/health', (req, res) => {
   return sendSuccess(res, {
     status: 'UP',
-    system: 'نظام عَقيد لإدارة العقود (Aqeed)',
+    system: 'نظام مِيثَاق لإدارة العقود (Mithaq)',
     timestamp: new Date().toISOString(),
     environment: ENV.NODE_ENV,
   }, 'النظام يعمل بشكل ممتاز');
@@ -77,7 +77,7 @@ if (process.env.NODE_ENV !== 'test') {
   app.listen(ENV.PORT, '0.0.0.0', () => {
     console.log(`
   ======================================================
-   🚀 خادم عَقيد (Aqeed Backend) يعمل بنجاح!
+   🚀 خادم مِيثَاق (Mithaq Backend) يعمل بنجاح!
    🌐 الرابط: http://0.0.0.0:${ENV.PORT}
    🩺 فحص الحالة: http://localhost:${ENV.PORT}/api/health
    🕒 البيئة: ${ENV.NODE_ENV}

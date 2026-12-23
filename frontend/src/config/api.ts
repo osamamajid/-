@@ -15,7 +15,7 @@ const api = axios.create({
 
 if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
   console.error(
-    '[Aqeed] VITE_API_URL is not set. API requests will use relative /api which may fail in production.'
+    '[Mithaq] VITE_API_URL is not set. API requests will use relative /api which may fail in production.'
   );
 }
 

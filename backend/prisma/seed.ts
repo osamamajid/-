@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Starting Aqeed Database Seeding...');
+  console.log('🌱 Starting Mithaq Database Seeding...');
 
   // 1. Roles
   const adminRole = await prisma.role.upsert({
@@ -537,11 +537,12 @@ async function main() {
       include: { fields: true }
     });
 
+    const seededValues: Record<string, string> = {};
     if (template && template.fields.length > 0) {
       for (const field of template.fields) {
         let sampleVal = '';
         if (field.fieldKey === 'first_party_name' || field.fieldKey === 'lessor_name' || field.fieldKey === 'employer_name' || field.fieldKey === 'service_provider') {
-          sampleVal = 'شركة عَقيد للخدمات العامة';
+          sampleVal = 'شركة مِيثَاق للخدمات العامة';
         } else if (field.fieldKey === 'second_party_name' || field.fieldKey === 'lessee_name' || field.fieldKey === 'buyer_name' || field.fieldKey === 'employee_name') {
           sampleVal = createdCustomers[0].fullName;
         } else if (field.fieldKey === 'vehicle_make_model') {
@@ -565,6 +566,7 @@ async function main() {
           sampleVal = field.label + ' - قيمة افتراضية معتمدة';
         }
 
+        seededValues[field.fieldKey] = sampleVal;
         await prisma.contractValue.upsert({
           where: {
             contractId_fieldId: {
@@ -581,13 +583,26 @@ async function main() {
         });
       }
     }
+
+    // نسخة العقد الثابتة من البنود والحقول (نفس بنية contractSnapshot.utils)
+    await prisma.contract.update({
+      where: { id: createdContract.id },
+      data: {
+        termsSnapshot: template?.termsAndConditions || '',
+        fieldsSnapshot: JSON.stringify(
+          (template?.fields || [])
+            .sort((a, b) => a.orderIndex - b.orderIndex)
+            .map(({ templateId, ...field }) => ({ ...field, value: seededValues[field.fieldKey] ?? null }))
+        )
+      }
+    });
   }
 
   console.log('✅ Contracts with dynamic values seeded');
 
   // 7. System Settings Seed
   const settingsData = [
-    { key: 'company_name', value: 'شركة عَقيد للخدمات العامة وإصدار العقود', group: 'company' },
+    { key: 'company_name', value: 'شركة مِيثَاق للخدمات العامة وإصدار العقود', group: 'company' },
     { key: 'company_commercial_reg', value: '1010789456', group: 'company' },
     { key: 'company_tax_number', value: '300129384700003', group: 'company' },
     { key: 'company_phone', value: '+964 770 123 4567', group: 'company' },
@@ -596,7 +611,7 @@ async function main() {
     { key: 'contract_prefix', value: 'CTR', group: 'general' },
     { key: 'default_currency', value: 'IQD', group: 'general' },
     { key: 'expiry_alert_days', value: '30,15,7', group: 'notifications' },
-    { key: 'contract_footer_text', value: 'وثيقة رسمية صادرة عبر منصة عَقيد الإلكترونية - يحق لأطراف العقد التحقق من صحته إلكترونياً', group: 'print' },
+    { key: 'contract_footer_text', value: 'وثيقة رسمية صادرة عبر منصة مِيثَاق الإلكترونية - يحق لأطراف العقد التحقق من صحته إلكترونياً', group: 'print' },
   ];
 
   for (const s of settingsData) {

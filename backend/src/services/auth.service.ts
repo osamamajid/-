@@ -44,6 +44,7 @@ export class AuthService {
       role: user.role.name,
       roleName: user.role.displayName,
       mustChangePassword: user.mustChangePassword,
+      tokenVersion: user.tokenVersion,
     });
 
     // تسجيل الدخول في سجل العمليات

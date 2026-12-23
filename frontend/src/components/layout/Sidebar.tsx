@@ -100,15 +100,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, setIsMobileOpen 
         {/* Brand Header */}
         <div className="h-20 flex items-center justify-between px-6 border-b border-slate-800/80 bg-slate-950/40">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white shadow-lg shadow-emerald-900/30">
-              <FileCheck2 className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-lg shadow-black/40">
+              <FileCheck2 className="w-6 h-6 text-amber-400" />
             </div>
             <div>
-              <span className="text-xl font-black tracking-tight text-white flex items-center gap-1">
-                عَقـيــد
-                <span className="text-emerald-400 text-xs font-normal px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-800/60">PRO</span>
+              <span className="text-xl font-black tracking-tight text-white flex items-center gap-1.5 font-cairo">
+                مِيثَاق
+                <span className="text-amber-400 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 tracking-wider">MITHAQ</span>
               </span>
-              <p className="text-[11px] text-slate-400 font-medium">نظام إصدار وإدارة العقود</p>
+              <p className="text-[11px] text-slate-400 font-medium">نظام إصدار وإدارة العقود الذكية</p>
             </div>
           </div>
           <button

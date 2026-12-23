@@ -51,21 +51,21 @@ export const LoginPage: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-right font-cairo">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center px-4">
         {/* Brand Icon */}
-        <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500 to-emerald-700 flex items-center justify-center text-white shadow-xl shadow-emerald-900/50 mb-4 border border-emerald-400/30">
-          <FileCheck2 className="w-9 h-9" />
+        <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-tr from-slate-900 to-slate-800 flex items-center justify-center text-amber-400 shadow-xl shadow-black/50 mb-4 border border-amber-500/40">
+          <FileCheck2 className="w-9 h-9 text-amber-400" />
         </div>
 
         <h1 className="text-3xl font-black text-white tracking-tight">
-          منصة <span className="text-emerald-400">عَقيد</span>
+          منصة <span className="text-amber-400">مِيثَاق</span> <span className="text-xl font-bold text-slate-300">MITHAQ</span>
         </h1>
         <p className="mt-2 text-sm text-slate-300 font-medium">
-          عَقيد — منصة إدارة العقود الإلكترونية
+          مِيثَاق — منصة إدارة العقود والحلول القانونية الذكية
         </p>
 
         {/* Demo Notice Badge */}
-        <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/60 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-          <span>هذه نسخة تجريبية من منصة عَقيد</span>
+        <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+          <span>هذه نسخة تجريبية من منصة مِيثَاق (MITHAQ)</span>
         </div>
       </div>
 

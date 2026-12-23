@@ -4,6 +4,7 @@ export interface JWTPayload {
   role: string;
   roleName: string;
   mustChangePassword?: boolean;
+  tokenVersion?: number;
 }
 
 export interface ApiResponse<T = any> {

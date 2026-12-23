@@ -1,4 +1,5 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 import { Printer, Download, X } from 'lucide-react';
@@ -20,6 +21,15 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
   settings,
 }) => {
   const printRef = useRef<HTMLDivElement>(null);
+
+  const hasPrintCopy = isOpen && !!contract;
+
+  // أثناء فتح المعاينة تُطبع نسخة الوثيقة الكاملة وحدها دون بقية الصفحة
+  useEffect(() => {
+    if (!hasPrintCopy) return;
+    document.body.classList.add('has-print-copy');
+    return () => document.body.classList.remove('has-print-copy');
+  }, [hasPrintCopy]);
 
   if (!contract) return null;
 
@@ -44,6 +54,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
   };
 
   return (
+    <>
     <Modal isOpen={isOpen} onClose={onClose} maxWidth="full" showCloseButton={false}>
       {/* Action Toolbar */}
       <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 no-print">
@@ -93,5 +104,13 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
         <ContractDocument contract={contract} settings={settings} />
       </div>
     </Modal>
+    {isOpen &&
+      createPortal(
+        <div className="print-copy" aria-hidden="true">
+          <ContractDocument contract={contract} settings={settings} />
+        </div>,
+        document.body
+      )}
+    </>
   );
 };

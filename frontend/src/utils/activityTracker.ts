@@ -1,15 +1,5 @@
 ﻿import api from '../config/api';
 
-const SENSITIVE_KEYS = new Set([
-  'password',
-  'pass',
-  'token',
-  'secret',
-  'authorization',
-  'apiKey',
-  'key',
-]);
-
 interface ActivityEvent {
   type: 'PAGE_VIEW' | 'CLICK' | 'INPUT';
   action: string;
@@ -17,19 +7,10 @@ interface ActivityEvent {
   page: string;
   target?: string;
   fieldName?: string;
-  valuePreview?: string;
 }
 
 const sanitizeLabel = (value?: string | null) => {
   if (!value) return undefined;
-  return value.replace(/\s+/g, ' ').trim().slice(0, 80);
-};
-
-const sanitizeValue = (value: string | undefined, fieldName?: string) => {
-  if (!value) return undefined;
-  if (fieldName && SENSITIVE_KEYS.has(fieldName.toLowerCase())) {
-    return '[REDACTED]';
-  }
   return value.replace(/\s+/g, ' ').trim().slice(0, 80);
 };
 
@@ -102,16 +83,15 @@ export const initActivityTracking = () => {
     }
 
     const fieldName = target.name || target.id || target.getAttribute('data-track-label') || 'input';
-    const valuePreview = sanitizeValue(target.value, fieldName);
 
-    if (fieldName && valuePreview) {
+    // يُسجَّل أن الحقل تغيّر فقط، ولا تُرسل قيمته لأنها قد تكون كلمة مرور
+    if (target.value) {
       sendActivity({
         type: 'INPUT',
         action: 'FORM_INPUT',
         label: fieldName,
         page: window.location.pathname,
         fieldName,
-        valuePreview,
       });
     }
   });

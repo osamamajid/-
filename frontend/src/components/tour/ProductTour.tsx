@@ -35,7 +35,7 @@ export const ProductTour: React.FC<ProductTourProps> = ({ isOpen, onClose, onCom
     {
       id: 'welcome',
       target: '',
-      title: '👋 أهلاً بك في منصة عَقيد',
+      title: '👋 أهلاً بك في منصة مِيثَاق',
       content: 'دعنا نأخذ جولة سريعة للتعرف على النظام. ستتعلم كيفية إدارة العقود والعملاء والقوالب بكل سهولة.',
       position: 'center',
       isOptional: true,
@@ -138,7 +138,7 @@ export const ProductTour: React.FC<ProductTourProps> = ({ isOpen, onClose, onCom
       id: 'complete',
       target: '',
       title: '🎉 انتهت الجولة!',
-      content: 'أنت الآن جاهز لاستكشاف منصة عَقيد. ابدأ بإنشاء أول عقد أو إضافة عميل جديد. نتمنى لك تجربة ممتعة!',
+      content: 'أنت الآن جاهز لاستكشاف منصة مِيثَاق. ابدأ بإنشاء أول عقد أو إضافة عميل جديد. نتمنى لك تجربة ممتعة!',
       position: 'center',
     },
   ];

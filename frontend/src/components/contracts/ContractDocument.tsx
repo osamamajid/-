@@ -12,12 +12,12 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
   contract,
   settings = {},
 }) => {
-  const companyName = settings.company_name || 'شركة عَقيد للخدمات العامة وإصدار العقود';
+  const companyName = settings.company_name || 'شركة مِيثَاق للخدمات العامة وإصدار العقود';
   const companyCr = settings.company_commercial_reg || '1010789456';
   const companyTax = settings.company_tax_number || '300129384700003';
   const companyPhone = settings.company_phone || '+964 770 123 4567';
   const companyAddress = settings.company_address || 'العراق - بغداد';
-  const footerText = settings.contract_footer_text || 'وثيقة رسمية معتمدة صادرة إلكترونياً عبر منصة عَقيد لإدارة العقود';
+  const footerText = settings.contract_footer_text || 'وثيقة رسمية معتمدة صادرة إلكترونياً عبر منصة مِيثَاق لإدارة العقود';
 
   // تجميع الحقول بحسب الأقسام
   const fields = contract.fields || [];
@@ -43,9 +43,9 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
           </div>
 
           {/* Official Emblem / Logo */}
-          <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 border border-slate-200 text-emerald-700">
+          <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 border border-amber-200/60 text-amber-700">
             <ShieldCheck className="w-10 h-10 stroke-[1.5]" />
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-800 mt-1">عَقـيــد AQEED</span>
+            <span className="text-[10px] font-black uppercase tracking-wider text-slate-800 mt-1">مِيثَاق MITHAQ</span>
           </div>
         </div>
       </div>

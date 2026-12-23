@@ -104,7 +104,7 @@ export const DashboardPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gradient-to-l from-slate-900 to-slate-800 p-6 rounded-3xl text-white shadow-xl shadow-slate-900/10">
         <div>
           <h1 className="text-xl sm:text-2xl font-black tracking-tight">
-            لوحة تحكم منصة <span className="text-emerald-400">العقد</span>
+            لوحة تحكم منصة <span className="text-amber-400">مِيثَاق</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
             متابعة فورية لإصدارات العقود، التنبيهات الذكية، الإيرادات والعملاء

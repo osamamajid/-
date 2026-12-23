@@ -1,7 +1,7 @@
 {
   "name": "aqeed-backend",
   "version": "1.0.0",
-  "description": "نظام إدارة وإنشاء العقود - عَقيد (Aqeed) Backend API",
+  "description": "نظام إدارة وإنشاء العقود - مِيثَاق (Mithaq) Backend API",
   "main": "dist/app.js",
   "scripts": {
     "dev": "tsx watch src/app.ts",

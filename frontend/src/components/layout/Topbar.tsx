@@ -79,7 +79,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
           <p className="text-xs font-semibold text-slate-800">{todayStr}</p>
           <p className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            نظام عَقيد متصل ومحدث
+            نظام مِيثَاق متصل ومحدث
           </p>
         </div>
       </div>

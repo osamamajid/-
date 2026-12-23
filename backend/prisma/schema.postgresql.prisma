@@ -51,6 +51,7 @@ model User {
   role               Role       @relation(fields: [roleId], references: [id])
   isActive           Boolean    @default(true)
   mustChangePassword Boolean    @default(false)
+  tokenVersion       Int        @default(0)
   createdContracts   Contract[] @relation("ContractCreator")
   auditLogs          AuditLog[]
   createdAt          DateTime   @default(now())
@@ -141,6 +142,8 @@ model Contract {
   totalAmount    Float           @default(0.0)
   paymentMethod  String          @default("CASH")
   notes          String?
+  termsSnapshot  String?
+  fieldsSnapshot String?
   isArchived     Boolean         @default(false)
   deletedAt      DateTime?
   values         ContractValue[]

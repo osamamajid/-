@@ -86,10 +86,21 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
               return;
             }
 
-            const resolvedType =
+            const baseType: ContractType | null =
               typesRes.data.data.find((type: ContractType) => type.id === contract.contractTypeId) ||
               contract.contractType ||
               null;
+            // التعديل يتم على حقول العقد نفسه، لا على النموذج الذي ربما تغيّر بعد إنشائه
+            const resolvedType: ContractType | null = baseType && {
+              ...baseType,
+              fields: contract.fields ?? baseType.fields,
+            };
+
+            if (resolvedType) {
+              setContractTypes(
+                typesRes.data.data.map((type: ContractType) => (type.id === resolvedType.id ? resolvedType : type))
+              );
+            }
 
             setSelectedType(resolvedType);
             setCustomerId(contract.customerId || '');

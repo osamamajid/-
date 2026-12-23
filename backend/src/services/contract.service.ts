@@ -3,6 +3,7 @@ import { generateNextContractNumber } from '../utils/contractNumber.utils';
 import { AuditService } from './audit.service';
 import { Request } from 'express';
 import { validateAndNormalizeContractValues } from '../utils/contractValue.utils';
+import { buildContractSnapshot, getDefaultTemplate, parseFieldsSnapshot } from '../utils/contractSnapshot.utils';
 
 export class ContractService {
   static async getContracts(query: {
@@ -139,18 +140,7 @@ export class ContractService {
       where: { id },
       include: {
         customer: true,
-        contractType: {
-          include: {
-            templates: {
-              where: { isDefault: true },
-              include: {
-                fields: {
-                  orderBy: { orderIndex: 'asc' },
-                },
-              },
-            },
-          },
-        },
+        contractType: true,
         createdBy: {
           select: {
             id: true,
@@ -170,32 +160,40 @@ export class ContractService {
       throw new Error('العقد غير موجود أو تم حذفه');
     }
 
-    const template = contract.contractType.templates[0];
+    const { termsSnapshot, fieldsSnapshot, values, ...rest } = contract;
+
+    // العقد يُعرض من نسخته الخاصة، ولا يُقرأ النموذج إلا لعقد لا نسخة له
+    let terms = termsSnapshot;
+    let fields = parseFieldsSnapshot(fieldsSnapshot);
+    if (terms === null || fields === null) {
+      const storedValues = Object.fromEntries(values.map((v) => [v.field.fieldKey, v.value]));
+      const snapshot = buildContractSnapshot(await getDefaultTemplate(contract.contractTypeId), storedValues);
+      terms = terms ?? snapshot.termsSnapshot;
+      fields = fields ?? parseFieldsSnapshot(snapshot.fieldsSnapshot) ?? [];
+    }
 
     // خريطة بالقيم المسجلة
     const valuesMap: Record<string, string | null> = {};
-    contract.values.forEach((v) => {
-      valuesMap[v.field.fieldKey] = v.value;
+    fields.forEach((f) => {
+      if (f.value !== null) valuesMap[f.fieldKey] = f.value;
     });
 
     return {
-      ...contract,
-      termsAndConditions: template?.termsAndConditions || '',
-      fields: template?.fields.map((f) => ({
+      ...rest,
+      values,
+      termsAndConditions: terms,
+      fields: fields.map(({ value, ...f }) => ({
         ...f,
         options: f.options ? JSON.parse(f.options) : [],
-        currentValue: valuesMap[f.fieldKey] || null,
-      })) || [],
+        currentValue: value || null,
+      })),
       valuesMap,
     };
   }
 
   static async createContract(data: any, req?: Request) {
     const contractNumber = await generateNextContractNumber();
-    const template = await prisma.contractTemplate.findFirst({
-      where: { contractTypeId: data.contractTypeId, isDefault: true },
-      include: { fields: true },
-    });
+    const template = await getDefaultTemplate(data.contractTypeId);
     const normalizedValues = validateAndNormalizeContractValues(data.values, template?.fields || []);
 
     const contract = await prisma.contract.create({
@@ -211,6 +209,7 @@ export class ContractService {
         totalAmount: Number(data.totalAmount) || 0,
         paymentMethod: data.paymentMethod || 'CASH',
         notes: data.notes || null,
+        ...buildContractSnapshot(template, normalizedValues),
       },
     });
 
@@ -244,7 +243,7 @@ export class ContractService {
   static async updateContract(id: string, data: any, req?: Request) {
     const existing = await prisma.contract.findUnique({
       where: { id },
-      include: { values: true },
+      include: { values: { include: { field: true } } },
     });
 
     if (!existing || existing.deletedAt) {
@@ -252,13 +251,26 @@ export class ContractService {
     }
 
     const targetTypeId = data.contractTypeId || existing.contractTypeId;
-    const template = await prisma.contractTemplate.findFirst({
-      where: { contractTypeId: targetTypeId, isDefault: true },
-      include: { fields: true },
-    });
+    const typeChanged = targetTypeId !== existing.contractTypeId;
+    const template = await getDefaultTemplate(targetTypeId);
+
+    // العقد يحتفظ ببنوده وحقوله الأصلية، ولا تُؤخذ نسخة جديدة إلا إذا تغيّر نوعه
+    const ownFields = typeChanged ? null : parseFieldsSnapshot(existing.fieldsSnapshot);
+    const source =
+      ownFields !== null && existing.termsSnapshot !== null
+        ? { termsAndConditions: existing.termsSnapshot, fields: ownFields }
+        : template;
+
     const normalizedValues = data.values !== undefined
-      ? validateAndNormalizeContractValues(data.values, template?.fields || [])
+      ? validateAndNormalizeContractValues(data.values, source?.fields || [])
       : null;
+
+    const currentValues: Record<string, string | null> = {};
+    if (!typeChanged) {
+      existing.values.forEach((v) => { currentValues[v.field.fieldKey] = v.value; });
+      ownFields?.forEach((f) => { currentValues[f.fieldKey] = f.value; });
+    }
+    const snapshot = buildContractSnapshot(source, normalizedValues ?? currentValues);
 
     const updated = await prisma.contract.update({
       where: { id },
@@ -272,6 +284,7 @@ export class ContractService {
         totalAmount: data.totalAmount !== undefined ? Number(data.totalAmount) : existing.totalAmount,
         paymentMethod: data.paymentMethod ?? existing.paymentMethod,
         notes: data.notes !== undefined ? data.notes : existing.notes,
+        ...snapshot,
       },
     });
 

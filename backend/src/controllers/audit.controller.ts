@@ -25,7 +25,7 @@ export class AuditController {
 
   static async trackActivity(req: Request, res: Response, next: NextFunction) {
     try {
-      const { type, action, label, page, target, fieldName, valuePreview } = req.body || {};
+      const { type, action, label, page, target, fieldName } = req.body || {};
 
       if (!type || !action || !page) {
         return sendError(res, 'بيانات النشاط غير مكتملة', 400);
@@ -36,6 +36,7 @@ export class AuditController {
         action: `UI_${type}_${action}`,
         entity: 'UserActivity',
         entityId: req.user?.userId || null,
+        // لا تُسجَّل القيم المكتوبة في الحقول إطلاقاً لأنها قد تكون كلمات مرور
         details: {
           type,
           action,
@@ -43,7 +44,6 @@ export class AuditController {
           page,
           target,
           fieldName,
-          valuePreview,
           userAgent: req.headers['user-agent'] || 'unknown',
           path: req.originalUrl,
         },

@@ -5,6 +5,7 @@ import { authenticate } from '../middleware/auth.middleware';
 import { authLimiter } from '../middleware/rateLimiter.middleware';
 import { signToken } from '../utils/jwt.utils';
 import { sendSuccess, sendError } from '../utils/response.utils';
+import { buildContractSnapshot, getDefaultTemplate } from '../utils/contractSnapshot.utils';
 
 const router = Router();
 
@@ -41,6 +42,7 @@ router.post('/login', authLimiter, async (req: Request, res: Response) => {
       role: demoUser.role.name,
       roleName: demoUser.role.displayName,
       mustChangePassword: false,
+      tokenVersion: demoUser.tokenVersion,
     });
 
     return sendSuccess(res, {
@@ -153,7 +155,8 @@ router.post('/reset', authenticate, async (req: Request, res: Response) => {
       ];
 
       for (const c of demoContracts) {
-        await prisma.contract.create({ data: c });
+        const template = await getDefaultTemplate(c.contractTypeId);
+        await prisma.contract.create({ data: { ...c, ...buildContractSnapshot(template, {}) } });
       }
     }
 

@@ -29,6 +29,11 @@
   background: #94a3b8;
 }
 
+/* نسخة الوثيقة المخصصة للطباعة: مخفية على الشاشة */
+.print-copy {
+  display: none;
+}
+
 /* Print Optimization for Official A4 Documents */
 @media print {
   @page {
@@ -52,6 +57,18 @@
   }
 
   .print-only {
+    display: block !important;
+  }
+
+  body.has-print-copy {
+    overflow: visible !important;
+  }
+
+  body.has-print-copy > *:not(.print-copy) {
+    display: none !important;
+  }
+
+  body.has-print-copy > .print-copy {
     display: block !important;
   }
 
