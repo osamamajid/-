@@ -39,12 +39,12 @@ export const FollowUpPage: React.FC = () => {
   const reminder = (kind: 'INSTALLMENT' | 'EXPIRY', id: string, phone: string, text: string, last: string | null) => {
     if (!hasPermission('contracts:edit')) return null;
     const link = whatsappLink(phone, text);
-    if (!link) return <span className="text-[11px] text-rose-600">رقم الهاتف غير صالح لواتساب</span>;
+    if (!link) return <span className="text-[11px] text-danger-600">رقم الهاتف غير صالح لواتساب</span>;
     return (
       <div className="flex flex-col items-end gap-1">
         <a href={link} target="_blank" rel="noopener noreferrer"
           onClick={() => api.post('/payments/reminders', { kind, targetId: id }).then(load).catch(() => {})}
-          className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white">
+          className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white">
           <MessageCircle className="w-3.5 h-3.5" /> تذكير واتساب
         </a>
         {last && <span className="text-[10px] text-slate-500">آخر تذكير {formatDate(last)}</span>}
@@ -92,16 +92,16 @@ export const FollowUpPage: React.FC = () => {
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <Wallet className="w-7 h-7 text-emerald-600" /> الدفعات والتذكيرات
+            <Wallet className="w-7 h-7 text-brand-600" /> الدفعات والتذكيرات
           </h1>
           <p className="text-xs text-slate-500 mt-1">زر التذكير يفتح واتساب برسالة جاهزة، وأنت من يرسلها.</p>
         </div>
         <Button variant="outline" size="sm" onClick={load}>تحديث</Button>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card bodyClassName="p-4"><p className="text-xs text-slate-500">متأخر</p><p className="text-lg font-black text-rose-700">{formatCurrency(data.totals.overdue)}</p></Card>
-        <Card bodyClassName="p-4"><p className="text-xs text-slate-500">مستحق خلال 7 أيام</p><p className="text-lg font-black text-amber-700">{formatCurrency(data.totals.upcoming)}</p></Card>
-        <Card bodyClassName="p-4"><p className="text-xs text-slate-500">محصّل هذا الشهر</p><p className="text-lg font-black text-emerald-700">{formatCurrency(data.totals.collectedThisMonth)}</p></Card>
+        <Card bodyClassName="p-4"><p className="text-xs text-slate-500">متأخر</p><p className="text-lg font-black text-danger-700">{formatCurrency(data.totals.overdue)}</p></Card>
+        <Card bodyClassName="p-4"><p className="text-xs text-slate-500">مستحق خلال 7 أيام</p><p className="text-lg font-black text-warning-700">{formatCurrency(data.totals.upcoming)}</p></Card>
+        <Card bodyClassName="p-4"><p className="text-xs text-slate-500">محصّل هذا الشهر</p><p className="text-lg font-black text-success-700">{formatCurrency(data.totals.collectedThisMonth)}</p></Card>
       </div>
       {section('أقساط متأخرة', 'الأقدم أولاً', installmentRows(data.overdue, true), 'لا توجد أقساط متأخرة.')}
       {section('أقساط قريبة', 'تستحق خلال 7 أيام', installmentRows(data.upcoming, false), 'لا توجد أقساط تستحق خلال 7 أيام.')}

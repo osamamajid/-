@@ -197,7 +197,6 @@ export const ContractDetailsPage: React.FC = () => {
             size="sm"
             onClick={() => setIsPreviewOpen(true)}
             icon={<Printer className="w-4 h-4" />}
-            className="shadow-emerald-600/20"
           >
             {isApproved(contract.status) ? 'معاينة وطباعة الوثيقة الرسمية' : 'معاينة الوثيقة'}
           </Button>
@@ -205,7 +204,7 @@ export const ContractDetailsPage: React.FC = () => {
       </div>
 
       {contract.status === 'DRAFT' && contract.rejectionReason && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-900">
+        <div className="p-4 rounded-2xl bg-danger-50 border border-danger-200 text-sm text-danger-900">
           <span className="font-bold">أعاده المدير للتعديل: </span>{contract.rejectionReason}
         </div>
       )}
@@ -213,10 +212,10 @@ export const ContractDetailsPage: React.FC = () => {
         <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-600">
           {contract.approvedBy && <span>اعتمده {contract.approvedBy.fullName} في {formatDate(contract.approvedAt)}</span>}
           {contract.renewedFrom && (
-            <span>تجديد للعقد <Link className="font-bold text-emerald-700" to={`/contracts/${contract.renewedFrom.id}`}>{contract.renewedFrom.contractNumber}</Link></span>
+            <span>تجديد للعقد <Link className="font-bold text-brand-700" to={`/contracts/${contract.renewedFrom.id}`}>{contract.renewedFrom.contractNumber}</Link></span>
           )}
           {contract.renewals?.map((r) => (
-            <span key={r.id}>جُدد بالعقد <Link className="font-bold text-emerald-700" to={`/contracts/${r.id}`}>{r.contractNumber}</Link> ({getStatusBadge(r.status).label})</span>
+            <span key={r.id}>جُدد بالعقد <Link className="font-bold text-brand-700" to={`/contracts/${r.id}`}>{r.contractNumber}</Link> ({getStatusBadge(r.status).label})</span>
           ))}
         </div>
       )}
@@ -252,7 +251,7 @@ export const ContractDetailsPage: React.FC = () => {
         {/* Financial info */}
         <Card bodyClassName="p-4">
           <span className="text-xs text-slate-500 font-bold block mb-1">القيمة المالية والسداد</span>
-          <p className="text-lg font-black text-emerald-800">
+          <p className="text-lg font-black text-brand-800">
             {formatCurrency(contract.totalAmount)}
           </p>
           <p className="text-xs text-slate-700 mt-1">
@@ -306,7 +305,7 @@ export const ContractDetailsPage: React.FC = () => {
           {contract.termsAndConditions || 'لا توجد شروط مدونة.'}
         </div>
         {contract.notes && (
-          <div className="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+          <div className="mt-4 p-3 rounded-xl bg-warning-50 border border-warning-200 text-xs text-warning-900">
             <span className="font-bold block mb-0.5">ملاحظات إضافية:</span>
             <span>{contract.notes}</span>
           </div>

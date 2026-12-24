@@ -107,21 +107,21 @@ export const InstallmentsCard: React.FC<Props> = ({ contract, onChange }) => {
       {installments.length > 0 && (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 text-xs">
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div className="p-3 rounded-xl bg-success-50 border border-success-200">
               <span className="text-slate-600 block">المدفوع</span>
-              <span className="font-black text-emerald-800">{formatCurrency(paid)}</span>
+              <span className="font-black text-success-800">{formatCurrency(paid)}</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-slate-600 block">المتبقي</span>
               <span className="font-black text-slate-900">{formatCurrency(round(scheduled - paid))}</span>
             </div>
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <div className="p-3 rounded-xl bg-danger-50 border border-danger-200">
               <span className="text-slate-600 block">المتأخر</span>
-              <span className="font-black text-rose-700">{formatCurrency(overdue)}</span>
+              <span className="font-black text-danger-700">{formatCurrency(overdue)}</span>
             </div>
           </div>
           {scheduled !== round(contract.totalAmount) && (
-            <p className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <p className="mb-4 p-3 rounded-xl bg-warning-50 border border-warning-200 text-xs text-warning-900">
               مجموع الجدول {formatCurrency(scheduled)} لا يساوي قيمة العقد الحالية. عدّل الجدول ليطابقها.
             </p>
           )}
@@ -169,14 +169,14 @@ export const InstallmentsCard: React.FC<Props> = ({ contract, onChange }) => {
                               {p.receivedBy && ` • سجّلها ${p.receivedBy.fullName}`}
                               {p.note && ` • ${p.note}`}
                             </span>
-                            {p.voidedAt && <span className="text-rose-600 font-bold"> ملغاة: {p.voidReason}</span>}
+                            {p.voidedAt && <span className="text-danger-600 font-bold"> ملغاة: {p.voidReason}</span>}
                           </td>
                           <td className="py-2 px-3 text-left">
                             {!p.voidedAt && hasPermission('contracts:approve') && (
                               <button
                                 type="button"
                                 onClick={() => { setVoidingId(p.id); setVoidReason(''); }}
-                                className="text-rose-600 hover:text-rose-800 font-bold"
+                                className="text-danger-600 hover:text-danger-800 font-bold"
                               >
                                 إلغاء الدفعة
                               </button>
@@ -223,7 +223,7 @@ export const InstallmentsCard: React.FC<Props> = ({ contract, onChange }) => {
                 <Input type="date" aria-label={`تاريخ القسط ${index + 1}`} value={r.dueDate} onChange={(e) => setRow(index, { dueDate: e.target.value })} />
                 <Input type="number" aria-label={`مبلغ القسط ${index + 1}`} min={0} step="0.01" value={r.amount || ''} onChange={(e) => setRow(index, { amount: Number(e.target.value) })} />
                 <button type="button" title="حذف القسط" onClick={() => setRows((prev) => prev && prev.filter((_, i) => i !== index))}
-                  className="p-2 text-slate-400 hover:text-rose-600">
+                  className="p-2 text-slate-400 hover:text-danger-600">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
@@ -237,7 +237,7 @@ export const InstallmentsCard: React.FC<Props> = ({ contract, onChange }) => {
             إضافة قسط
           </Button>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
-            <p className={`text-xs font-bold ${rowsTotal === round(contract.totalAmount) ? 'text-emerald-700' : 'text-rose-600'}`}>
+            <p className={`text-xs font-bold ${rowsTotal === round(contract.totalAmount) ? 'text-success-700' : 'text-danger-600'}`}>
               المجموع {formatCurrency(rowsTotal)} من {formatCurrency(contract.totalAmount)}
             </p>
             <Button type="button" isLoading={isSaving} disabled={!rows?.length || rowsTotal !== round(contract.totalAmount)}

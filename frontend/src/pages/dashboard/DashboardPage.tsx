@@ -74,17 +74,17 @@ export const DashboardPage: React.FC = () => {
   const getContractIcon = (iconName?: string) => {
     switch (iconName) {
       case 'Car':
-        return <Car className="w-5 h-5 text-sky-600" />;
+        return <Car className="w-5 h-5 text-brand-600" />;
       case 'Home':
-        return <Home className="w-5 h-5 text-emerald-600" />;
+        return <Home className="w-5 h-5 text-brand-600" />;
       case 'ShoppingBag':
-        return <ShoppingBag className="w-5 h-5 text-amber-600" />;
+        return <ShoppingBag className="w-5 h-5 text-brand-600" />;
       case 'Briefcase':
-        return <Briefcase className="w-5 h-5 text-indigo-600" />;
+        return <Briefcase className="w-5 h-5 text-brand-600" />;
       case 'UserCheck':
-        return <UserCheck className="w-5 h-5 text-teal-600" />;
+        return <UserCheck className="w-5 h-5 text-brand-600" />;
       default:
-        return <FileText className="w-5 h-5 text-slate-600" />;
+        return <FileText className="w-5 h-5 text-brand-600" />;
     }
   };
 
@@ -99,10 +99,10 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* 1. Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gradient-to-l from-slate-900 to-slate-800 p-6 rounded-3xl text-white shadow-xl shadow-slate-900/10">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gradient-to-l from-brand-900 to-brand-800 p-6 rounded-3xl text-white shadow-xl shadow-brand-900/10">
         <div>
           <h1 className="text-xl sm:text-2xl font-black tracking-tight">
-            لوحة تحكم منصة <span className="text-amber-400">مِيثَاق</span>
+            لوحة تحكم منصة <span className="text-gold-400">مِيثَاق</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
             متابعة فورية لإصدارات العقود، التنبيهات الذكية، الإيرادات والعملاء
@@ -111,10 +111,9 @@ export const DashboardPage: React.FC = () => {
 
         {hasPermission('contracts:create') && (
           <Button
-            variant="primary"
+            variant="gold"
             onClick={() => navigate('/contracts/create')}
             icon={<Plus className="w-5 h-5" />}
-            className="shadow-emerald-600/30"
             data-tour="quick-create"
           >
             إنشاء عقد جديد
@@ -123,8 +122,8 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {hasPermission('contracts:approve') && !!kpis?.pendingApproval && (
-        <div className="p-4 rounded-2xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-bold text-sky-900">عقود بانتظار اعتمادك: {kpis.pendingApproval}</p>
+        <div className="p-4 rounded-2xl bg-info-50 border border-info-200 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-bold text-info-900">عقود بانتظار اعتمادك: {kpis.pendingApproval}</p>
           <Button size="sm" variant="secondary" onClick={() => navigate('/contracts?status=PENDING_APPROVAL')}>
             مراجعتها
           </Button>
@@ -133,22 +132,22 @@ export const DashboardPage: React.FC = () => {
 
       {/* 2. Expiry Alerts Notification Banner */}
       {expiringTotal > 0 && (
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-50 via-amber-100/60 to-rose-50 border border-amber-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-5 rounded-2xl bg-warning-50 border border-warning-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="p-2.5 rounded-xl bg-amber-500 text-white shadow-sm mt-0.5 shrink-0">
+            <div className="p-2.5 rounded-xl bg-warning-500 text-white shadow-sm mt-0.5 shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">
-                عقود تنتهي خلال 30 يوماً: <span className="text-rose-600">{expiringTotal}</span>
+                عقود تنتهي خلال 30 يوماً: <span className="text-danger-600">{expiringTotal}</span>
               </h3>
               <p className="text-xs text-slate-600 mt-1">
                 منها{' '}
-                <span className="font-black text-rose-700">
+                <span className="font-black text-danger-700">
                   {kpis?.expiringSoon.within15Days} خلال 15 يوماً
                 </span>
                 ، ومن هذه{' '}
-                <span className="font-bold text-rose-700">
+                <span className="font-bold text-danger-700">
                   {kpis?.expiringSoon.within7Days} خلال 7 أيام
                 </span>
                 .
@@ -161,7 +160,7 @@ export const DashboardPage: React.FC = () => {
               variant="outline"
               size="sm"
               onClick={() => navigate('/contracts?expiringWithinDays=7')}
-              className="text-xs text-rose-700 border-rose-300 hover:bg-rose-50"
+              className="text-xs text-danger-700 border-danger-300 hover:bg-danger-50"
             >
               عقود 7 أيام ({kpis?.expiringSoon.within7Days})
             </Button>
@@ -186,12 +185,12 @@ export const DashboardPage: React.FC = () => {
               <p className="text-xs font-bold text-slate-500">إجمالي العقود</p>
               <p className="text-2xl font-black text-slate-900 mt-1">{kpis?.totalContracts || 0}</p>
               <div className="flex items-center gap-2 mt-2 text-[11px] text-slate-500 font-semibold">
-                <span className="text-emerald-600 font-bold">+{kpis?.todayContracts} اليوم</span>
+                <span className="text-success-700 font-bold">+{kpis?.todayContracts} اليوم</span>
                 <span>•</span>
                 <span>{kpis?.monthContracts} هذا الشهر</span>
               </div>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+            <div className="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600">
               <FileText className="w-6 h-6" />
             </div>
           </div>
@@ -202,13 +201,13 @@ export const DashboardPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-bold text-slate-500">العقود النشطة</p>
-              <p className="text-2xl font-black text-emerald-700 mt-1">{kpis?.activeContracts || 0}</p>
-              <div className="flex items-center gap-1.5 mt-2 text-[11px] text-emerald-600 font-semibold">
+              <p className="text-2xl font-black text-success-700 mt-1">{kpis?.activeContracts || 0}</p>
+              <div className="flex items-center gap-1.5 mt-2 text-[11px] text-success-700 font-semibold">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>سارية المفعول قانونياً</span>
               </div>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+            <div className="w-12 h-12 rounded-2xl bg-success-50 border border-success-100 flex items-center justify-center text-success-600">
               <CalendarCheck className="w-6 h-6" />
             </div>
           </div>
@@ -223,12 +222,12 @@ export const DashboardPage: React.FC = () => {
                 {kpis?.expiredContracts || 0} <span className="text-xs font-normal text-slate-400">/ {kpis?.draftContracts || 0}</span>
               </p>
               <div className="flex items-center gap-2 mt-2 text-[11px] text-slate-500 font-semibold">
-                <span className="text-rose-600 font-bold">{kpis?.expiredContracts} منتهية</span>
+                <span className="text-danger-600 font-bold">{kpis?.expiredContracts} منتهية</span>
                 <span>•</span>
-                <span className="text-amber-600 font-bold">{kpis?.draftContracts} مسودة</span>
+                <span className="text-warning-600 font-bold">{kpis?.draftContracts} مسودة</span>
               </div>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600">
+            <div className="w-12 h-12 rounded-2xl bg-danger-50 border border-danger-100 flex items-center justify-center text-danger-600">
               <Clock className="w-6 h-6" />
             </div>
           </div>
@@ -240,11 +239,11 @@ export const DashboardPage: React.FC = () => {
             <div>
               <p className="text-xs font-bold text-slate-500">عدد العملاء</p>
               <p className="text-2xl font-black text-slate-900 mt-1">{kpis?.totalCustomers || 0}</p>
-              <p className="text-[11px] font-bold text-emerald-600 mt-2 truncate max-w-[150px]">
+              <p className="text-[11px] font-bold text-brand-600 mt-2 truncate max-w-[150px]">
                 {formatCurrency(kpis?.activeTotalRevenue || 0)} قيمة العقود
               </p>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600">
+            <div className="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600">
               <Users className="w-6 h-6" />
             </div>
           </div>
@@ -268,13 +267,13 @@ export const DashboardPage: React.FC = () => {
                 <div key={idx} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="text-slate-800">{t.month}</span>
-                    <span className="text-emerald-700">
+                    <span className="text-brand-700">
                       {t.count} عقد ({formatCurrency(t.revenue)})
                     </span>
                   </div>
                   <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-l from-emerald-500 to-emerald-700 rounded-full transition-all duration-500"
+                      className="h-full bg-brand-600 rounded-full transition-all duration-500"
                       style={{ width: `${Math.max(percentage, 6)}%` }}
                     />
                   </div>
@@ -345,7 +344,7 @@ export const DashboardPage: React.FC = () => {
                 const badge = getStatusBadge(contract.status);
                 return (
                   <tr key={contract.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-emerald-800">
+                    <td className="py-3.5 px-4 font-mono font-bold text-brand-800">
                       {contract.contractNumber}
                     </td>
                     <td className="py-3.5 px-4 font-semibold text-slate-800">

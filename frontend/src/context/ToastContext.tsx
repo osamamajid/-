@@ -48,16 +48,16 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             key={t.id}
             className={`pointer-events-auto flex items-center justify-between p-4 rounded-xl shadow-modal border text-sm font-medium transition-all duration-300 transform translate-y-0 animate-in fade-in slide-in-from-bottom-2 ${
               t.type === 'success'
-                ? 'bg-emerald-900/90 backdrop-blur text-white border-emerald-700'
+                ? 'bg-success-900/90 backdrop-blur text-white border-success-700'
                 : t.type === 'error'
-                ? 'bg-rose-900/90 backdrop-blur text-white border-rose-700'
-                : 'bg-slate-900/90 backdrop-blur text-white border-slate-700'
+                ? 'bg-danger-900/90 backdrop-blur text-white border-danger-700'
+                : 'bg-brand-900/95 backdrop-blur text-white border-slate-700'
             }`}
           >
             <div className="flex items-center gap-3">
-              {t.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />}
-              {t.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />}
-              {t.type === 'info' && <Info className="w-5 h-5 text-sky-400 shrink-0" />}
+              {t.type === 'success' && <CheckCircle2 className="w-5 h-5 text-success-400 shrink-0" />}
+              {t.type === 'error' && <AlertCircle className="w-5 h-5 text-danger-400 shrink-0" />}
+              {t.type === 'info' && <Info className="w-5 h-5 text-info-400 shrink-0" />}
               <span>{t.message}</span>
             </div>
             <button

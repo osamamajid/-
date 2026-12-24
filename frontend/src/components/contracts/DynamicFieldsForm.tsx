@@ -121,10 +121,10 @@ export const DynamicFieldsForm: React.FC<DynamicFieldsFormProps> = ({
               id={field.id}
               checked={!!val}
               onChange={(e) => onChange(field.fieldKey, e.target.checked)}
-              className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500"
+              className="w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500"
             />
             <label htmlFor={field.id} className="text-xs font-bold text-slate-800 cursor-pointer">
-              {field.label} {field.isRequired && <span className="text-rose-500">*</span>}
+              {field.label} {field.isRequired && <span className="text-danger-500">*</span>}
             </label>
           </div>
         );
@@ -140,8 +140,8 @@ export const DynamicFieldsForm: React.FC<DynamicFieldsFormProps> = ({
         .filter((sec) => sec.fields.length > 0)
         .map((section) => (
           <div key={section.key} className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80">
-            <h4 className="text-xs font-bold text-emerald-800 mb-4 pb-2 border-b border-slate-200/80 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <h4 className="text-xs font-bold text-brand-800 mb-4 pb-2 border-b border-slate-200/80 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-brand-500"></span>
               <span>{section.title}</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

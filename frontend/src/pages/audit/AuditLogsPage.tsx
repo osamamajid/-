@@ -42,19 +42,19 @@ export const AuditLogsPage: React.FC = () => {
 
   const getActionBadge = (action: string) => {
     if (action.includes('CREATE') || action.includes('ADD')) {
-      return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      return 'bg-success-50 text-success-700 border-success-200';
     }
     if (action.includes('UPDATE') || action.includes('EDIT')) {
-      return 'bg-sky-50 text-sky-700 border-sky-200';
+      return 'bg-info-50 text-info-700 border-info-200';
     }
     if (action.includes('DELETE') || action.includes('ARCHIVE')) {
-      return 'bg-rose-50 text-rose-700 border-rose-200';
+      return 'bg-danger-50 text-danger-700 border-danger-200';
     }
     if (action.includes('LOGIN')) {
-      return 'bg-teal-50 text-teal-700 border-teal-200';
+      return 'bg-slate-100 text-slate-700 border-slate-300';
     }
     if (action.includes('PDF') || action.includes('PRINT')) {
-      return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      return 'bg-brand-50 text-brand-700 border-brand-200';
     }
     return 'bg-slate-50 text-slate-700 border-slate-200';
   };
@@ -129,7 +129,7 @@ export const AuditLogsPage: React.FC = () => {
       {/* Header */}
       <div>
         <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-          <ShieldCheck className="w-7 h-7 text-emerald-600" />
+          <ShieldCheck className="w-7 h-7 text-brand-600" />
           <span>سجل العمليات والمراجعة (Audit Log)</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -235,7 +235,7 @@ export const AuditLogsPage: React.FC = () => {
               </div>
               <div>
                 <span className="text-slate-500 font-bold block">العملية:</span>
-                <span className="font-bold text-emerald-800">
+                <span className="font-bold text-brand-800">
                   {getActionName(selectedLog.action)} ({selectedLog.action})
                 </span>
               </div>
@@ -258,7 +258,7 @@ export const AuditLogsPage: React.FC = () => {
                 بيانات وتفاصيل التغيير (JSON Payload):
               </span>
               <pre
-                className="p-4 bg-slate-900 text-emerald-400 rounded-xl overflow-x-auto font-mono text-[11px] max-h-60 leading-relaxed"
+                className="p-4 bg-brand-950 text-brand-100 rounded-xl overflow-x-auto font-mono text-[11px] max-h-60 leading-relaxed"
                 dir="ltr"
               >
                 {JSON.stringify(selectedLog.details, null, 2)}

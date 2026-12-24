@@ -29,7 +29,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} maxWidth="sm" showCloseButton={false}>
       <div className="flex flex-col items-center text-center p-2">
-        <div className={`p-3 rounded-2xl mb-4 ${variant === 'danger' ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-600'}`}>
+        <div className={`p-3 rounded-2xl mb-4 ${variant === 'danger' ? 'bg-danger-100 text-danger-600' : 'bg-warning-100 text-warning-600'}`}>
           <AlertTriangle className="w-8 h-8" />
         </div>
         <h3 className="text-lg font-bold text-slate-900 mb-2">{title}</h3>

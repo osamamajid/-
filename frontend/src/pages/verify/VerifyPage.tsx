@@ -3,6 +3,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 import api from '../../config/api';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
+import { BrandMark } from '../../components/ui/BrandMark';
 import { formatCurrency, formatDate, getStatusBadge } from '../../utils/formatters';
 
 interface VerifiedContract {
@@ -24,26 +25,26 @@ interface VerifiedContract {
 
 const verdictOf = (c: VerifiedContract) => {
   if (!c.isApproved) {
-    return { tone: 'rose', title: 'هذا العقد غير سارٍ', text: `حالته المحفوظة: ${getStatusBadge(c.status).label}.` };
+    return { tone: 'danger', title: 'هذا العقد غير سارٍ', text: `حالته المحفوظة: ${getStatusBadge(c.status).label}.` };
   }
   if (c.matches === false) {
     return {
-      tone: 'amber',
+      tone: 'warning',
       title: 'النسخة المطبوعة لا تطابق المحفوظة',
       text: 'تغيّرت بيانات العقد بعد طباعة هذه النسخة. اطلب نسخة حديثة من الجهة المصدرة.',
     };
   }
   return {
-    tone: 'emerald',
+    tone: 'success',
     title: c.matches ? 'العقد محفوظ ولم يتغير منذ طباعته' : 'العقد محفوظ في النظام',
     text: 'قارن البيانات أدناه بالورقة التي معك. إذا اختلف أي منها فالورقة معدّلة.',
   };
 };
 
 const TONES: Record<string, { box: string; icon: React.ReactNode }> = {
-  emerald: { box: 'bg-emerald-50 border-emerald-300 text-emerald-900', icon: <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0" /> },
-  amber: { box: 'bg-amber-50 border-amber-300 text-amber-900', icon: <AlertTriangle className="w-8 h-8 text-amber-600 shrink-0" /> },
-  rose: { box: 'bg-rose-50 border-rose-300 text-rose-900', icon: <XCircle className="w-8 h-8 text-rose-600 shrink-0" /> },
+  success: { box: 'bg-success-50 border-success-300 text-success-900', icon: <CheckCircle2 className="w-8 h-8 text-success-600 shrink-0" /> },
+  warning: { box: 'bg-warning-50 border-warning-300 text-warning-900', icon: <AlertTriangle className="w-8 h-8 text-warning-600 shrink-0" /> },
+  danger: { box: 'bg-danger-50 border-danger-300 text-danger-900', icon: <XCircle className="w-8 h-8 text-danger-600 shrink-0" /> },
 };
 
 const Verdict: React.FC<{ tone: string; title: string; text: string }> = ({ tone, title, text }) => (
@@ -88,10 +89,12 @@ export const VerifyPage: React.FC = () => {
   return (
     <main className="min-h-screen bg-slate-50 p-4 sm:p-8">
       <div className="max-w-lg mx-auto space-y-4">
-        <p className="text-center text-sm font-black text-slate-700">مِيثَاق • التحقق من عقد</p>
+        <p className="flex items-center justify-center gap-2 text-sm font-black text-brand-800">
+          <BrandMark className="h-8" /> مِيثَاق • التحقق من عقد
+        </p>
         {!contract && !failure && <LoadingSpinner message="جاري البحث عن العقد..." />}
-        {failure === 'NOT_FOUND' && <Verdict tone="rose" title="لا يوجد عقد بهذا الرمز" text="الرمز غير صحيح أو حُذف العقد. لا تعتمد على هذه الورقة قبل مراجعة الجهة المصدرة." />}
-        {failure === 'OFFLINE' && <Verdict tone="amber" title="تعذر التحقق الآن" text="لم نتمكن من الاتصال بالنظام. أعد المحاولة بعد قليل." />}
+        {failure === 'NOT_FOUND' && <Verdict tone="danger" title="لا يوجد عقد بهذا الرمز" text="الرمز غير صحيح أو حُذف العقد. لا تعتمد على هذه الورقة قبل مراجعة الجهة المصدرة." />}
+        {failure === 'OFFLINE' && <Verdict tone="warning" title="تعذر التحقق الآن" text="لم نتمكن من الاتصال بالنظام. أعد المحاولة بعد قليل." />}
         {contract && (
           <>
             <Verdict {...verdictOf(contract)} />

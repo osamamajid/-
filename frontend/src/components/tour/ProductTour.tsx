@@ -234,7 +234,7 @@ export const ProductTour: React.FC<ProductTourProps> = ({ isOpen, onClose, onCom
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
       {/* Overlay */}
       <div
-        className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        className="absolute inset-0 bg-brand-950/60 backdrop-blur-sm transition-opacity"
         style={{ opacity: isCenterStep ? 0.7 : 0.3 }}
         onClick={handleSkip}
       />
@@ -243,7 +243,7 @@ export const ProductTour: React.FC<ProductTourProps> = ({ isOpen, onClose, onCom
       {isCenterStep && (
         <div className="relative w-full max-w-md pointer-events-auto animate-in zoom-in-95 fade-in">
           <div className="bg-white rounded-3xl shadow-modal border border-slate-100 p-8 text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-brand-800 flex items-center justify-center text-white">
               {currentStepData.id === 'welcome' ? (
                 <span className="text-3xl">🚀</span>
               ) : (
@@ -287,11 +287,11 @@ export const ProductTour: React.FC<ProductTourProps> = ({ isOpen, onClose, onCom
             <div className="mb-4">
               <div className="flex items-center justify-between text-xs font-bold mb-1">
                 <span className="text-slate-500">الخطوة {currentStep + 1} من {filteredSteps.length}</span>
-                <span className="text-emerald-600">{Math.round(progress)}%</span>
+                <span className="text-brand-600">{Math.round(progress)}%</span>
               </div>
               <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-500 to-emerald-700 rounded-full transition-all duration-300"
+                  className="h-full bg-brand-600 rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -309,7 +309,7 @@ export const ProductTour: React.FC<ProductTourProps> = ({ isOpen, onClose, onCom
                 variant="ghost"
                 size="sm"
                 onClick={handleSkip}
-                className="text-xs text-slate-500 hover:text-rose-600"
+                className="text-xs text-slate-500 hover:text-danger-600"
               >
                 <FastForward className="w-3.5 h-3.5 mr-1" />
                 تخطي الجولة
@@ -331,7 +331,7 @@ export const ProductTour: React.FC<ProductTourProps> = ({ isOpen, onClose, onCom
                   size="sm"
                   onClick={handleNext}
                   icon={currentStep === filteredSteps.length - 1 ? <CheckCircle2 className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
-                  className="text-xs shadow-emerald-600/20"
+                  className="text-xs"
                 >
                   {currentStep === filteredSteps.length - 1 ? 'إنهاء' : 'التالي'}
                 </Button>

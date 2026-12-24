@@ -72,7 +72,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
       showCloseButton={!isForced}
       title={
         <div className="flex items-center gap-2">
-          <KeyRound className="w-5 h-5 text-emerald-600" />
+          <KeyRound className="w-5 h-5 text-brand-600" />
           <span>{isForced ? 'إجراء أمني: تغيير كلمة المرور الإلزامية' : 'تغيير كلمة المرور'}</span>
         </div>
       }
@@ -80,11 +80,11 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {isForced && (
-          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
-            <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-xl bg-warning-50 border border-warning-200 text-warning-900 text-xs flex items-start gap-2.5">
+            <ShieldAlert className="w-5 h-5 text-warning-600 shrink-0 mt-0.5" />
             <div>
               <p className="font-bold">يرجى تعيين كلمة مرور جديدة للمتابعة</p>
-              <p className="text-amber-700 mt-0.5">
+              <p className="text-warning-700 mt-0.5">
                 لأسباب أمنية، يجب عليك تغيير كلمة المرور الافتراضية عند أول تسجيل دخول لك في النظام.
               </p>
             </div>
@@ -92,7 +92,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         )}
 
         {formError && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+          <div className="p-3 rounded-xl bg-danger-50 border border-danger-200 text-danger-700 text-xs font-semibold">
             {formError}
           </div>
         )}

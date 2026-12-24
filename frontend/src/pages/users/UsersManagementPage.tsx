@@ -167,7 +167,7 @@ export const UsersManagementPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <UserCog className="w-7 h-7 text-emerald-600" />
+            <UserCog className="w-7 h-7 text-brand-600" />
             <span>إدارة المستخدمين والصلاحيات</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -179,7 +179,6 @@ export const UsersManagementPage: React.FC = () => {
           variant="primary"
           onClick={handleOpenAdd}
           icon={<Plus className="w-5 h-5" />}
-          className="shadow-emerald-600/20"
         >
           إضافة مستخدم جديد
         </Button>
@@ -209,7 +208,7 @@ export const UsersManagementPage: React.FC = () => {
                     <td className="py-3.5 px-5 font-mono font-bold text-slate-900">
                       {u.username}
                       {isCurrent && (
-                        <span className="mr-1.5 px-1.5 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 font-bold">
+                        <span className="mr-1.5 px-1.5 py-0.5 rounded text-[10px] bg-brand-100 text-brand-800 font-bold">
                           أنت
                         </span>
                       )}
@@ -217,7 +216,7 @@ export const UsersManagementPage: React.FC = () => {
                     <td className="py-3.5 px-5 font-bold text-slate-900">{u.fullName}</td>
                     <td className="py-3.5 px-5 text-slate-600 font-mono">{u.email}</td>
                     <td className="py-3.5 px-5">
-                      <span className="font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 text-[11px]">
+                      <span className="inline-block font-bold text-brand-800 bg-brand-50 px-2 py-0.5 rounded-full border border-brand-200 text-[11px]">
                         {u.roleName || u.role}
                       </span>
                     </td>
@@ -226,11 +225,11 @@ export const UsersManagementPage: React.FC = () => {
                     </td>
                     <td className="py-3.5 px-5 text-center">
                       {u.isActive ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-success-50 text-success-700 border border-success-200">
                           نشط
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-danger-50 text-danger-700 border border-danger-200">
                           معطل
                         </span>
                       )}
@@ -240,7 +239,7 @@ export const UsersManagementPage: React.FC = () => {
                       <div className="flex items-center justify-center gap-1.5">
                         <button
                           onClick={() => handleOpenEdit(u)}
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition-colors"
                           title="تعديل المستخدم"
                         >
                           <Edit2 className="w-4 h-4" />
@@ -253,8 +252,8 @@ export const UsersManagementPage: React.FC = () => {
                             isCurrent
                               ? 'opacity-30 cursor-not-allowed'
                               : u.isActive
-                              ? 'text-slate-500 hover:text-amber-600 hover:bg-amber-50'
-                              : 'text-slate-500 hover:text-emerald-600 hover:bg-emerald-50'
+                              ? 'text-slate-500 hover:text-warning-600 hover:bg-warning-50'
+                              : 'text-slate-500 hover:text-success-600 hover:bg-success-50'
                           }`}
                           title={u.isActive ? 'تعطيل الحساب' : 'تفعيل الحساب'}
                         >
@@ -267,7 +266,7 @@ export const UsersManagementPage: React.FC = () => {
                           className={`p-1.5 rounded-lg transition-colors ${
                             isCurrent || (u.contractsCount || 0) > 0
                               ? 'opacity-20 cursor-not-allowed'
-                              : 'text-slate-500 hover:text-rose-600 hover:bg-rose-50'
+                              : 'text-slate-500 hover:text-danger-600 hover:bg-danger-50'
                           }`}
                           title="حذف المستخدم"
                         >
@@ -349,7 +348,7 @@ export const UsersManagementPage: React.FC = () => {
                 id="mustChangePassCheck"
                 checked={formData.mustChangePassword}
                 onChange={(e) => setFormData({ ...formData, mustChangePassword: e.target.checked })}
-                className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500"
+                className="w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500"
               />
               <label htmlFor="mustChangePassCheck" className="text-xs font-bold text-slate-800 cursor-pointer">
                 إجبار المستخدم على تغيير كلمة المرور فور تسجيل دخوله الأول

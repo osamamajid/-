@@ -80,8 +80,8 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
 
         <div className="hidden sm:block">
           <p className="text-xs font-semibold text-slate-800">{todayStr}</p>
-          <p className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <p className="text-[11px] text-success-700 font-medium flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-success-500 animate-pulse"></span>
             نظام مِيثَاق متصل ومحدث
           </p>
         </div>
@@ -96,7 +96,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
             size="sm"
             onClick={() => navigate('/contracts/create')}
             icon={<Plus className="w-4 h-4" />}
-            className="hidden xs:inline-flex shadow-emerald-600/20"
+            className="hidden xs:inline-flex"
             data-tour="quick-create"
           >
             إنشاء عقد جديد
@@ -112,7 +112,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
           >
             <Bell className="w-5 h-5" />
             {totalExpiring > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[20px] h-5 bg-rose-500 text-white rounded-full text-[10px] font-black flex items-center justify-center px-1 shadow-sm animate-bounce">
+              <span className="absolute -top-1 -right-1 min-w-[20px] h-5 bg-danger-500 text-white rounded-full text-[10px] font-black flex items-center justify-center px-1 shadow-sm animate-bounce">
                 {totalExpiring}
               </span>
             )}
@@ -122,10 +122,10 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
             <div className="absolute left-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-modal border border-slate-100 p-4 z-50 animate-in fade-in zoom-in-95">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2 font-bold text-sm text-slate-800">
-                  <AlertTriangle className="w-4 h-4 text-amber-500" />
+                  <AlertTriangle className="w-4 h-4 text-warning-500" />
                   <span>تنبيهات انتهاء العقود</span>
                 </div>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-100">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-danger-50 text-danger-600 border border-danger-100">
                   {totalExpiring} عقود عاجلة
                 </span>
               </div>
@@ -133,7 +133,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
               <div className="py-2 max-h-72 overflow-y-auto space-y-2">
                 {alerts?.list7 && alerts.list7.length > 0 && (
                   <div>
-                    <p className="text-[11px] font-bold text-rose-600 mb-1 px-1">
+                    <p className="text-[11px] font-bold text-danger-600 mb-1 px-1">
                       ⚠️ تنتهي خلال 7 أيام (حرجة جداً):
                     </p>
                     {alerts.list7.map((c) => (
@@ -143,11 +143,11 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
                           setIsAlertsOpen(false);
                           navigate(`/contracts/${c.id}`);
                         }}
-                        className="p-2.5 rounded-xl bg-rose-50/60 hover:bg-rose-100/70 border border-rose-100 cursor-pointer transition-colors text-xs space-y-0.5"
+                        className="p-2.5 rounded-xl bg-danger-50/60 hover:bg-danger-100/70 border border-danger-100 cursor-pointer transition-colors text-xs space-y-0.5"
                       >
                         <div className="flex items-center justify-between font-bold text-slate-900">
                           <span>{c.contractNumber}</span>
-                          <span className="text-rose-600">{c.contractType?.name}</span>
+                          <span className="text-danger-600">{c.contractType?.name}</span>
                         </div>
                         <div className="text-slate-600 flex justify-between">
                           <span>العميل: {c.customer?.fullName}</span>
@@ -160,7 +160,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
 
                 {laterList.length > 0 && (
                   <div>
-                    <p className="text-[11px] font-bold text-amber-600 mb-1 px-1">
+                    <p className="text-[11px] font-bold text-warning-600 mb-1 px-1">
                       ⏳ تنتهي خلال 15 يوماً:
                     </p>
                     {laterList.map((c) => (
@@ -170,11 +170,11 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
                           setIsAlertsOpen(false);
                           navigate(`/contracts/${c.id}`);
                         }}
-                        className="p-2.5 rounded-xl bg-amber-50/60 hover:bg-amber-100/70 border border-amber-100 cursor-pointer transition-colors text-xs space-y-0.5"
+                        className="p-2.5 rounded-xl bg-warning-50/60 hover:bg-warning-100/70 border border-warning-100 cursor-pointer transition-colors text-xs space-y-0.5"
                       >
                         <div className="flex items-center justify-between font-bold text-slate-900">
                           <span>{c.contractNumber}</span>
-                          <span className="text-amber-700">{c.contractType?.name}</span>
+                          <span className="text-warning-700">{c.contractType?.name}</span>
                         </div>
                         <div className="text-slate-600 flex justify-between">
                           <span>العميل: {c.customer?.fullName}</span>
@@ -198,7 +198,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
                     setIsAlertsOpen(false);
                     navigate('/contracts?expiringWithinDays=30');
                   }}
-                  className="text-xs font-bold text-emerald-600 hover:text-emerald-700"
+                  className="text-xs font-bold text-brand-600 hover:text-brand-700"
                 >
                   استعراض كافة العقود المقتربة من الانتهاء (30 يوماً) &larr;
                 </button>
@@ -213,7 +213,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
             onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
             className="flex items-center gap-2.5 p-1.5 pl-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">
+            <div className="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold flex items-center justify-center text-xs">
               {user?.fullName?.charAt(0) || 'م'}
             </div>
             <div className="hidden md:block text-right">
@@ -250,7 +250,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
                   setIsUserMenuOpen(false);
                   resetTour();
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors mt-1"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-brand-700 hover:bg-brand-50 transition-colors mt-1"
                 data-tour="help-button"
               >
                 <HelpCircle className="w-4 h-4" />
@@ -262,7 +262,7 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
                   setIsUserMenuOpen(false);
                   logout();
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors mt-1"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-danger-600 hover:bg-danger-50 transition-colors mt-1"
               >
                 <LogOut className="w-4 h-4" />
                 <span>تسجيل الخروج</span>

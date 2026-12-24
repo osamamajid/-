@@ -2,7 +2,7 @@ import React from 'react';
 import { Loader2 } from 'lucide-react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost' | 'success';
+  variant?: 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost' | 'gold';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   icon?: React.ReactNode;
@@ -27,12 +27,13 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: 'bg-emerald-600 hover:bg-emerald-700 text-white focus:ring-emerald-500 shadow-emerald-600/20',
-    secondary: 'bg-slate-800 hover:bg-slate-900 text-white focus:ring-slate-700 shadow-slate-800/20',
+    primary: 'bg-brand-600 hover:bg-brand-700 text-white focus:ring-brand-500',
+    secondary: 'border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 focus:ring-brand-300',
     outline: 'border border-slate-300 hover:bg-slate-100/80 text-slate-700 focus:ring-slate-400 bg-white',
-    danger: 'bg-rose-600 hover:bg-rose-700 text-white focus:ring-rose-500 shadow-rose-600/20',
+    danger: 'bg-danger-600 hover:bg-danger-700 text-white focus:ring-danger-500 shadow-danger-600/20',
     ghost: 'hover:bg-slate-100 text-slate-700 focus:ring-slate-300 shadow-none',
-    success: 'bg-emerald-500 hover:bg-emerald-600 text-white focus:ring-emerald-400',
+    // ذهبي الهوية: للإجراء الرئيسي فوق الخلفيات الكحلية فقط
+    gold: 'bg-gold-400 hover:bg-gold-300 text-brand-950 focus:ring-gold-300 focus:ring-offset-brand-900 shadow-black/20',
   };
 
   return (

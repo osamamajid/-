@@ -192,7 +192,6 @@ export const ContractsListPage: React.FC = () => {
             variant="primary"
             onClick={() => navigate('/contracts/create')}
             icon={<Plus className="w-5 h-5" />}
-            className="shadow-emerald-600/20"
             data-tour="create-contract"
           >
             إنشاء عقد جديد
@@ -209,7 +208,7 @@ export const ContractsListPage: React.FC = () => {
           }}
           className={`pb-3 px-3 transition-colors border-b-2 ${
             isArchived === 'false'
-              ? 'border-emerald-600 text-emerald-800'
+              ? 'border-brand-600 text-brand-800'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -222,7 +221,7 @@ export const ContractsListPage: React.FC = () => {
           }}
           className={`pb-3 px-3 transition-colors border-b-2 flex items-center gap-1.5 ${
             isArchived === 'true'
-              ? 'border-emerald-600 text-emerald-800'
+              ? 'border-brand-600 text-brand-800'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -245,7 +244,7 @@ export const ContractsListPage: React.FC = () => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full rounded-xl border border-slate-200 pr-10 pl-3.5 py-2 text-xs focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-200"
+              className="w-full rounded-xl border border-slate-200 pr-10 pl-3.5 py-2 text-xs focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-200"
             />
           </div>
 
@@ -256,7 +255,7 @@ export const ContractsListPage: React.FC = () => {
               setTypeId(e.target.value);
               setPage(1);
             }}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+            className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand-500"
           >
             <option value="">جميع أنواع العقود</option>
             {contractTypes.map((t) => (
@@ -273,7 +272,7 @@ export const ContractsListPage: React.FC = () => {
               setStatus(e.target.value);
               setPage(1);
             }}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+            className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand-500"
           >
             <option value="">جميع الحالات</option>
             <option value="ACTIVE">فعال</option>
@@ -290,7 +289,7 @@ export const ContractsListPage: React.FC = () => {
               setExpiringWithinDays(e.target.value);
               setPage(1);
             }}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-emerald-500 font-semibold text-slate-700"
+            className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand-500 font-semibold text-slate-700"
           >
             <option value="">تنبيهات الانتهاء (الكل)</option>
             <option value="7">⚠️ ينتهي خلال 7 أيام</option>
@@ -304,7 +303,7 @@ export const ContractsListPage: React.FC = () => {
             <span className="text-slate-500">تم تطبيق معايير بحث وتصفية</span>
             <button
               onClick={clearFilters}
-              className="text-rose-600 hover:text-rose-700 font-bold flex items-center gap-1"
+              className="text-danger-600 hover:text-danger-700 font-bold flex items-center gap-1"
             >
               <X className="w-3.5 h-3.5" />
               <span>إعادة ضبط وتفريغ الفلاتر</span>
@@ -344,7 +343,7 @@ export const ContractsListPage: React.FC = () => {
                   const badge = getStatusBadge(c.status);
                   return (
                     <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-bold text-emerald-800">
+                      <td className="py-3.5 px-4 font-mono font-bold text-brand-800">
                         {c.contractNumber}
                       </td>
                       <td className="py-3.5 px-4 font-semibold text-slate-800">
@@ -387,7 +386,7 @@ export const ContractsListPage: React.FC = () => {
                         <div className="flex items-center justify-center gap-1.5">
                           <button
                             onClick={() => navigate(`/contracts/${c.id}`)}
-                            className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors"
                             title="تفاصيل العقد والدفعات والمرفقات"
                           >
                             <Eye className="w-4 h-4" />
@@ -395,7 +394,7 @@ export const ContractsListPage: React.FC = () => {
                           {/* Preview & Print */}
                           <button
                             onClick={() => handleOpenPreview(c.id)}
-                            className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition-colors"
                             title="معاينة وطباعة وتصدير PDF"
                           >
                             <Printer className="w-4 h-4" />
@@ -404,7 +403,7 @@ export const ContractsListPage: React.FC = () => {
                           {hasPermission('contracts:edit') && c.status === 'DRAFT' && (
                             <button
                               onClick={() => navigate(`/contracts/${c.id}/edit`)}
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-sky-600 hover:bg-sky-50 transition-colors"
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition-colors"
                               title="تعديل العقد"
                             >
                               <Pencil className="w-4 h-4" />
@@ -420,7 +419,7 @@ export const ContractsListPage: React.FC = () => {
                                     setActionContract(c);
                                     setActionType('restore');
                                   }}
-                                  className="p-1.5 rounded-lg text-slate-500 hover:text-sky-600 hover:bg-sky-50 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition-colors"
                                   title="استعادة من الأرشيف"
                                 >
                                   <RotateCcw className="w-4 h-4" />
@@ -431,7 +430,7 @@ export const ContractsListPage: React.FC = () => {
                                     setActionContract(c);
                                     setActionType('archive');
                                   }}
-                                  className="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-500 hover:text-warning-600 hover:bg-warning-50 transition-colors"
                                   title="أرشفة العقد"
                                 >
                                   <Archive className="w-4 h-4" />
@@ -447,7 +446,7 @@ export const ContractsListPage: React.FC = () => {
                                 setActionContract(c);
                                 setActionType('delete');
                               }}
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-danger-600 hover:bg-danger-50 transition-colors"
                               title="حذف مؤقت"
                             >
                               <Trash2 className="w-4 h-4" />

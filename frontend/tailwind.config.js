@@ -1,3 +1,5 @@
+import palette from 'tailwindcss/colors';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -10,33 +12,34 @@ export default {
         cairo: ['Cairo', 'sans-serif'],
         tajawal: ['Tajawal', 'sans-serif'],
       },
+      // هوية ميثاق: الشرح والقواعد في docs/BRAND.md
+      // لا تُستخدم ألوان Tailwind الخام في الشاشات، بل هذه الأدوار فقط (والرمادي slate للنصوص والحدود)
       colors: {
+        // كحلي الشعار: الأزرار والروابط والقوائم والعناوين
         brand: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-          950: '#052e16',
+          50: '#f1f5fb',
+          100: '#dfe8f4',
+          200: '#bfcfe5',
+          300: '#93adcf',
+          400: '#5f82b1',
+          500: '#3d6397',
+          600: '#26497c',
+          700: '#1b3863',
+          800: '#132b50',
+          900: '#0c1f3c',
+          950: '#071429',
         },
-        navy: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
+        // ذهبي الشعار: فوق الكحلي فقط، ولا يدل على حالة
+        gold: {
+          300: '#e8cd8a',
+          400: '#d9b45f',
+          500: '#c1973a',
         },
+        // ألوان الحالات
+        success: palette.emerald,
+        warning: palette.amber,
+        danger: palette.rose,
+        info: palette.sky,
       },
       boxShadow: {
         'soft': '0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02)',

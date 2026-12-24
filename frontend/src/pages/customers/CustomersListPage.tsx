@@ -178,7 +178,6 @@ export const CustomersListPage: React.FC = () => {
             variant="primary"
             onClick={handleOpenAdd}
             icon={<Plus className="w-5 h-5" />}
-            className="shadow-emerald-600/20"
             data-tour="add-customer"
           >
             إضافة عميل جديد
@@ -199,7 +198,7 @@ export const CustomersListPage: React.FC = () => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full rounded-xl border border-slate-200 pr-10 pl-4 py-2 text-xs focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-200"
+              className="w-full rounded-xl border border-slate-200 pr-10 pl-4 py-2 text-xs focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-200"
             />
           </div>
           {search && (
@@ -244,7 +243,7 @@ export const CustomersListPage: React.FC = () => {
               <tbody className="divide-y divide-slate-100">
                 {customers.map((c) => (
                   <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-5 font-mono font-bold text-emerald-800">
+                    <td className="py-3.5 px-5 font-mono font-bold text-brand-800">
                       {c.customerNumber}
                     </td>
                     <td className="py-3.5 px-5 font-bold text-slate-900">{c.fullName}</td>
@@ -258,7 +257,7 @@ export const CustomersListPage: React.FC = () => {
                     <td className="py-3.5 px-5 text-center">
                       <button
                         onClick={() => handleViewContracts(c)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors border border-emerald-200"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-50 text-brand-700 hover:bg-brand-100 transition-colors border border-brand-200"
                         title="عرض عقود العميل"
                       >
                         <FileText className="w-3.5 h-3.5" />
@@ -271,7 +270,7 @@ export const CustomersListPage: React.FC = () => {
                         {hasPermission('customers:edit') && (
                           <button
                             onClick={() => handleOpenEdit(c)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition-colors"
                             title="تعديل العميل"
                           >
                             <Edit2 className="w-4 h-4" />
@@ -280,7 +279,7 @@ export const CustomersListPage: React.FC = () => {
                         {hasPermission('customers:delete') && (
                           <button
                             onClick={() => setDeleteId(c.id)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-danger-600 hover:bg-danger-50 transition-colors"
                             title="حذف العميل"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -427,7 +426,7 @@ export const CustomersListPage: React.FC = () => {
                 >
                   <div>
                     <div className="flex items-center gap-2 font-bold text-slate-900">
-                      <span className="font-mono text-emerald-800">{con.contractNumber}</span>
+                      <span className="font-mono text-brand-800">{con.contractNumber}</span>
                       <span>•</span>
                       <span>{con.contractType?.name}</span>
                     </div>

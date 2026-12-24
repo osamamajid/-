@@ -40,13 +40,13 @@ export const formatDateShort = (dateString?: string | null): string => {
 export const getStatusBadge = (status: string) => {
   switch (status) {
     case 'ACTIVE':
-      return { label: 'فعال', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+      return { label: 'فعال', className: 'bg-success-50 text-success-700 border-success-200' };
     case 'DRAFT':
-      return { label: 'مسودة', className: 'bg-amber-50 text-amber-700 border-amber-200' };
+      return { label: 'مسودة', className: 'bg-warning-50 text-warning-700 border-warning-200' };
     case 'PENDING_APPROVAL':
-      return { label: 'بانتظار الاعتماد', className: 'bg-sky-50 text-sky-700 border-sky-200' };
+      return { label: 'بانتظار الاعتماد', className: 'bg-info-50 text-info-700 border-info-200' };
     case 'EXPIRED':
-      return { label: 'منتهي', className: 'bg-rose-50 text-rose-700 border-rose-200' };
+      return { label: 'منتهي', className: 'bg-danger-50 text-danger-700 border-danger-200' };
     case 'CANCELLED':
       return { label: 'ملغي', className: 'bg-slate-100 text-slate-700 border-slate-300' };
     default:
@@ -57,11 +57,11 @@ export const getStatusBadge = (status: string) => {
 export const getInstallmentBadge = (state: string) => {
   switch (state) {
     case 'PAID':
-      return { label: 'مدفوع', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+      return { label: 'مدفوع', className: 'bg-success-50 text-success-700 border-success-200' };
     case 'OVERDUE':
-      return { label: 'متأخر', className: 'bg-rose-50 text-rose-700 border-rose-200' };
+      return { label: 'متأخر', className: 'bg-danger-50 text-danger-700 border-danger-200' };
     case 'PARTIAL':
-      return { label: 'مدفوع جزئياً', className: 'bg-amber-50 text-amber-700 border-amber-200' };
+      return { label: 'مدفوع جزئياً', className: 'bg-warning-50 text-warning-700 border-warning-200' };
     default:
       return { label: 'قادم', className: 'bg-slate-50 text-slate-600 border-slate-200' };
   }

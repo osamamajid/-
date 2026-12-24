@@ -128,13 +128,13 @@ export const AttachmentsCard: React.FC<Props> = ({ contract, onChange }) => {
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {attachments.map((a) => (
           <li key={a.id} className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            {a.mimeType.startsWith('image/') ? <ImageIcon className="w-5 h-5 text-sky-600 shrink-0" /> : <FileText className="w-5 h-5 text-rose-600 shrink-0" />}
+            {a.mimeType.startsWith('image/') ? <ImageIcon className="w-5 h-5 text-brand-600 shrink-0" /> : <FileText className="w-5 h-5 text-brand-600 shrink-0" />}
             <button type="button" onClick={() => open(a)} className="flex-1 min-w-0 text-right">
               <span className="block text-xs font-bold text-slate-900 truncate">{KINDS[a.kind]}</span>
               <span className="block text-[11px] text-slate-500 truncate">{a.fileName} • {formatDate(a.createdAt)}</span>
             </button>
             {canEdit && (
-              <button type="button" title="حذف المرفق" onClick={() => setDeleting(a)} className="p-1.5 text-slate-400 hover:text-rose-600">
+              <button type="button" title="حذف المرفق" onClick={() => setDeleting(a)} className="p-1.5 text-slate-400 hover:text-danger-600">
                 <Trash2 className="w-4 h-4" />
               </button>
             )}
@@ -148,7 +148,7 @@ export const AttachmentsCard: React.FC<Props> = ({ contract, onChange }) => {
             {viewing.file.mimeType.startsWith('image/')
               ? <img src={viewing.url} alt={KINDS[viewing.file.kind]} className="max-h-[70vh] mx-auto rounded-lg" />
               : <iframe src={viewing.url} title={viewing.file.fileName} className="w-full h-[70vh] rounded-lg border" />}
-            <a href={viewing.url} download={viewing.file.fileName} className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+            <a href={viewing.url} download={viewing.file.fileName} className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700">
               <Download className="w-4 h-4" /> تنزيل الملف
             </a>
           </div>

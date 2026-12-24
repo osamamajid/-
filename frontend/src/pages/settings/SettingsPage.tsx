@@ -89,7 +89,7 @@ export const SettingsPage: React.FC = () => {
       {/* Header */}
       <div>
         <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-          <Settings className="w-7 h-7 text-emerald-600" />
+          <Settings className="w-7 h-7 text-brand-600" />
           <span>إعدادات النظام والمنشأة</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -102,7 +102,7 @@ export const SettingsPage: React.FC = () => {
         <Card
           title={
             <div className="flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-emerald-600" />
+              <Building2 className="w-5 h-5 text-brand-600" />
               <span>بيانات المنشأة (تظهر في رأس العقود الرسمية)</span>
             </div>
           }
@@ -155,7 +155,7 @@ export const SettingsPage: React.FC = () => {
         <Card
           title={
             <div className="flex items-center gap-2">
-              <FileText className="w-5 h-5 text-emerald-600" />
+              <FileText className="w-5 h-5 text-brand-600" />
               <span>إعدادات العقود والطباعة</span>
             </div>
           }
@@ -177,7 +177,7 @@ export const SettingsPage: React.FC = () => {
                 <select
                   value={settings.default_currency}
                   onChange={(e) => handleChange('default_currency', e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm transition-all focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-200"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm transition-all focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-200"
                 >
                   <option value="IQD">دينار عراقي</option>
                   <option value="USD">دولار أمريكي</option>
@@ -199,7 +199,7 @@ export const SettingsPage: React.FC = () => {
         <Card
           title={
             <div className="flex items-center gap-2">
-              <Bell className="w-5 h-5 text-emerald-600" />
+              <Bell className="w-5 h-5 text-brand-600" />
               <span>تنبيهات انتهاء العقود</span>
             </div>
           }
@@ -227,7 +227,7 @@ export const SettingsPage: React.FC = () => {
                 إرسال رسالة تجريبية إلى الرقم المحفوظ
               </Button>
             ) : (
-              <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              <p className="text-xs text-warning-800 bg-warning-50 border border-warning-200 rounded-xl p-3">
                 الإرسال الآلي متوقف حتى يُربط حساب واتساب للأعمال على الخادم. التذكير اليدوي من صفحة «الدفعات والتذكيرات» يعمل الآن.
               </p>
             )}
@@ -254,7 +254,7 @@ export const SettingsPage: React.FC = () => {
             size="lg"
             isLoading={isSaving}
             icon={<Save className="w-5 h-5" />}
-            className="shadow-emerald-600/30 font-bold"
+            className="font-bold"
           >
             حفظ كافة التعديلات
           </Button>

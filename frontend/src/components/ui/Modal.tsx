@@ -50,7 +50,7 @@ export const Modal: React.FC<ModalProps> = ({
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity animate-in fade-in"
+        className="fixed inset-0 bg-brand-950/60 backdrop-blur-sm transition-opacity animate-in fade-in"
         onClick={onClose}
       />
 

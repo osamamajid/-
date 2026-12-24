@@ -257,7 +257,7 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
             <span>العودة لقائمة العقود</span>
           </button>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <FilePlus className="w-7 h-7 text-emerald-600" />
+            <FilePlus className="w-7 h-7 text-brand-600" />
             <span>{mode === 'edit' ? 'تعديل العقد' : 'إنشاء عقد رسمي جديد'}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -288,12 +288,12 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-xs font-semibold text-slate-700">
-                  العميل (الطرف الثاني) <span className="text-rose-500">*</span>
+                  العميل (الطرف الثاني) <span className="text-danger-500">*</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => navigate('/customers')}
-                  className="text-[11px] text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1"
+                  className="text-[11px] text-brand-600 hover:text-brand-700 font-bold flex items-center gap-1"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>إضافة عميل جديد</span>
@@ -303,7 +303,7 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
                 required
                 value={customerId}
                 onChange={(e) => setCustomerId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm transition-all focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-200"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm transition-all focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-200"
               >
                 {customers.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -433,7 +433,7 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
               variant="primary"
               isLoading={isSubmitting}
               icon={<Save className="w-4 h-4" />}
-              className="font-bold shadow-emerald-600/30"
+              className="font-bold"
             >
               {mode === 'edit' ? 'حفظ التعديلات' : status === 'DRAFT' ? 'حفظ المسودة' : canApprove ? 'حفظ العقد ومعاينة الوثيقة الرسمية' : 'حفظ وإرسال للاعتماد'}
             </Button>

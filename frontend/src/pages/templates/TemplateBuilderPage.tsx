@@ -216,15 +216,15 @@ export const TemplateBuilderPage: React.FC = () => {
       case 'TEXT':
         return <Badge variant="slate">نص قصير</Badge>;
       case 'NUMBER':
-        return <Badge variant="info">رقم</Badge>;
+        return <Badge variant="slate">رقم</Badge>;
       case 'DATE':
-        return <Badge variant="warning">تاريخ</Badge>;
+        return <Badge variant="slate">تاريخ</Badge>;
       case 'SELECT':
-        return <Badge variant="primary">قائمة اختيار</Badge>;
+        return <Badge variant="slate">قائمة اختيار</Badge>;
       case 'TEXTAREA':
         return <Badge variant="slate">نص متعدد الأسطر</Badge>;
       case 'CHECKBOX':
-        return <Badge variant="success">مربع اختيار</Badge>;
+        return <Badge variant="slate">مربع اختيار</Badge>;
       default:
         return <Badge variant="slate">{t}</Badge>;
     }
@@ -251,7 +251,6 @@ export const TemplateBuilderPage: React.FC = () => {
           variant="primary"
           onClick={() => setIsNewTypeModalOpen(true)}
           icon={<Plus className="w-5 h-5" />}
-          className="shadow-emerald-600/20"
         >
           إنشاء نوع عقد جديد
         </Button>
@@ -274,7 +273,7 @@ export const TemplateBuilderPage: React.FC = () => {
                   onClick={() => handleSelectType(t)}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-emerald-800 text-white border-emerald-700 shadow-md shadow-emerald-900/20'
+                      ? 'bg-brand-800 text-white border-brand-700 shadow-md shadow-brand-900/20'
                       : 'bg-white text-slate-800 border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/80'
                   }`}
                 >
@@ -282,7 +281,7 @@ export const TemplateBuilderPage: React.FC = () => {
                     <span className="text-xs font-black">{t.name}</span>
                     <span
                       className={`text-[10px] font-mono font-black px-2 py-0.5 rounded ${
-                        isSelected ? 'bg-emerald-900 text-emerald-200' : 'bg-slate-100 text-slate-600'
+                        isSelected ? 'bg-brand-900 text-brand-200' : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {t.code}
@@ -290,7 +289,7 @@ export const TemplateBuilderPage: React.FC = () => {
                   </div>
                   <p
                     className={`text-[11px] mt-1.5 line-clamp-2 ${
-                      isSelected ? 'text-emerald-100' : 'text-slate-500'
+                      isSelected ? 'text-brand-100' : 'text-slate-500'
                     }`}
                   >
                     {t.description || 'نموذج عقد معتمد'}
@@ -311,7 +310,7 @@ export const TemplateBuilderPage: React.FC = () => {
             <Card
               title={
                 <div className="flex items-center gap-2">
-                  <Sliders className="w-5 h-5 text-emerald-600" />
+                  <Sliders className="w-5 h-5 text-brand-600" />
                   <span>حقول وقالب: {selectedType.name}</span>
                 </div>
               }
@@ -353,7 +352,7 @@ export const TemplateBuilderPage: React.FC = () => {
                             {field.orderIndex}
                           </td>
                           <td className="py-3 px-4 font-bold text-slate-900">{field.label}</td>
-                          <td className="py-3 px-4 font-mono text-emerald-800 text-[11px]">
+                          <td className="py-3 px-4 font-mono text-brand-800 text-[11px]">
                             {field.fieldKey}
                           </td>
                           <td className="py-3 px-4">{getFieldTypeBadge(field.fieldType)}</td>
@@ -362,7 +361,7 @@ export const TemplateBuilderPage: React.FC = () => {
                           </td>
                           <td className="py-3 px-4 text-center">
                             {field.isRequired ? (
-                              <span className="text-rose-600 font-bold text-[11px]">نعم (مطلوب)</span>
+                              <span className="text-danger-600 font-bold text-[11px]">نعم (مطلوب)</span>
                             ) : (
                               <span className="text-slate-400 text-[11px]">اختياري</span>
                             )}
@@ -371,14 +370,14 @@ export const TemplateBuilderPage: React.FC = () => {
                             <div className="flex items-center justify-center gap-1">
                               <button
                                 onClick={() => handleOpenEditField(field)}
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
+                                className="p-1.5 rounded-lg text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition-colors"
                                 title="تعديل الحقل"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={() => setDeleteFieldId(field.id)}
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                className="p-1.5 rounded-lg text-slate-500 hover:text-danger-600 hover:bg-danger-50 transition-colors"
                                 title="حذف الحقل"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -395,7 +394,7 @@ export const TemplateBuilderPage: React.FC = () => {
               {/* Default Terms & Conditions View / Edit */}
               <div className="mt-8 pt-6 border-t border-slate-200">
                 <h4 className="text-xs font-bold text-slate-800 mb-2 flex items-center gap-1.5">
-                  <FileCode className="w-4 h-4 text-emerald-600" />
+                  <FileCode className="w-4 h-4 text-brand-600" />
                   <span>الشروط والأحكام القياسية المعتمدة لهذا العقد:</span>
                 </h4>
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
@@ -575,7 +574,7 @@ export const TemplateBuilderPage: React.FC = () => {
               id="isRequiredCheck"
               checked={fieldForm.isRequired}
               onChange={(e) => setFieldForm({ ...fieldForm, isRequired: e.target.checked })}
-              className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500"
+              className="w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500"
             />
             <label htmlFor="isRequiredCheck" className="text-xs font-bold text-slate-800 cursor-pointer">
               هذا الحقل إلزامي ولا يمكن حفظ العقد بدونه

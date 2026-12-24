@@ -3,6 +3,7 @@ import QRCode from 'qrcode';
 import { Contract } from '../../types/contract.types';
 import { formatCurrency, formatDate, getPaymentMethodLabel, getStatusBadge } from '../../utils/formatters';
 import { isApproved } from '../../utils/contractStatus';
+import { BrandMark } from '../ui/BrandMark';
 import { ShieldCheck, Award } from 'lucide-react';
 
 interface ContractDocumentProps {
@@ -47,7 +48,7 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
       )}
 
       {/* 1. Official Header */}
-      <div className="border-b-2 border-slate-900 pb-5 mb-6">
+      <div className="border-b-2 border-brand-800 pb-5 mb-6">
         <div className="flex items-center justify-between">
           {/* Company details */}
           <div className="text-right space-y-1">
@@ -61,9 +62,9 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
           </div>
 
           {/* Official Emblem / Logo */}
-          <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 border border-amber-200/60 text-amber-700">
-            <ShieldCheck className="w-10 h-10 stroke-[1.5]" />
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-800 mt-1">مِيثَاق MITHAQ</span>
+          <div className="flex flex-col items-center justify-center text-brand-800">
+            <BrandMark className="h-14" />
+            <span className="text-[10px] font-black uppercase tracking-wider mt-1.5">مِيثَاق MITHAQ</span>
           </div>
         </div>
       </div>
@@ -78,7 +79,7 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
         <div className="flex items-center gap-6 text-xs">
           <div>
             <span className="text-slate-500 block text-[11px] font-semibold">رقم العقد:</span>
-            <span className="font-mono font-black text-emerald-800 text-sm tracking-wider bg-white px-2 py-0.5 rounded border border-slate-200">
+            <span className="font-mono font-black text-brand-800 text-sm tracking-wider bg-white px-2 py-0.5 rounded border border-slate-200">
               {contract.contractNumber}
             </span>
           </div>
@@ -107,14 +108,14 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
       {/* 4. Parties Information (بيانات أطراف العقد) */}
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-3 pb-1 border-b border-slate-200 text-slate-900 font-bold text-sm">
-          <Award className="w-4 h-4 text-emerald-600" />
+          <Award className="w-4 h-4 text-brand-600" />
           <span>أولاً: بيانات أطراف العقد</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           {/* الطرف الأول */}
           <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
-            <div className="font-black text-emerald-800 text-xs pb-1 border-b border-slate-100 flex items-center justify-between">
+            <div className="font-black text-brand-800 text-xs pb-1 border-b border-slate-100 flex items-center justify-between">
               <span>الطرف الأول (المصدر / المالك)</span>
               <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-bold">الطرف الأول</span>
             </div>
@@ -178,7 +179,7 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
       {detailsFields.length > 0 && (
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3 pb-1 border-b border-slate-200 text-slate-900 font-bold text-sm">
-            <Award className="w-4 h-4 text-emerald-600" />
+            <Award className="w-4 h-4 text-brand-600" />
             <span>ثانياً: تفاصيل ومواصفات موضوع العقد</span>
           </div>
 
@@ -198,14 +199,14 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
       {/* 6. Financial & Payment Terms (البيانات المالية وطريقة السداد) */}
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-3 pb-1 border-b border-slate-200 text-slate-900 font-bold text-sm">
-          <Award className="w-4 h-4 text-emerald-600" />
+          <Award className="w-4 h-4 text-brand-600" />
           <span>ثالثاً: المقابل المالي وطريقة السداد</span>
         </div>
 
-        <div className="bg-emerald-50/50 border border-emerald-200/70 p-4 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+        <div className="bg-brand-50/50 border border-brand-200/70 p-4 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div>
             <span className="text-slate-600 block text-[11px] font-semibold">إجمالي قيمة العقد:</span>
-            <span className="text-base font-black text-emerald-800">
+            <span className="text-base font-black text-brand-800">
               {formatCurrency(contract.totalAmount)}
             </span>
           </div>
@@ -250,7 +251,7 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
       {/* 7. Terms & Conditions (الشروط والأحكام) */}
       <div className="mb-8 page-break-inside-avoid">
         <div className="flex items-center gap-2 mb-3 pb-1 border-b border-slate-200 text-slate-900 font-bold text-sm">
-          <Award className="w-4 h-4 text-emerald-600" />
+          <Award className="w-4 h-4 text-brand-600" />
           <span>رابعاً: الشروط والأحكام العامة</span>
         </div>
 
@@ -275,7 +276,7 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
       </div>
 
       {/* 8. Signatures & Official Stamp (التواقيع وختم الشركة) */}
-      <div className="page-break-inside-avoid pt-4 border-t-2 border-slate-900">
+      <div className="page-break-inside-avoid pt-4 border-t-2 border-brand-800">
         <div className="grid grid-cols-3 gap-6 text-center text-xs">
           {/* الطرف الأول */}
           <div className="space-y-3">
@@ -288,7 +289,7 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
 
           {/* ختم الشركة الرسمي */}
           <div className={`flex flex-col items-center justify-center ${approved ? '' : 'invisible'}`}>
-            <div className="w-20 h-20 rounded-full border-2 border-dashed border-emerald-700/60 flex flex-col items-center justify-center p-1 text-emerald-800/80 transform rotate-[-8deg] bg-emerald-50/20">
+            <div className="w-24 h-24 rounded-full border-2 border-dashed border-brand-700/60 flex flex-col items-center justify-center p-1 text-brand-800/80 transform rotate-[-8deg] bg-brand-50/20">
               <span className="text-[8px] font-black uppercase tracking-wider">مكتب العقود الرسمي</span>
               <ShieldCheck className="w-6 h-6 my-0.5" />
               <span className="text-[8px] font-bold">معتمد إلكترونياً</span>

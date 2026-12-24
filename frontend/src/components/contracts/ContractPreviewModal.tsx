@@ -65,7 +65,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
         <div>
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <span>معاينة العقد الرسمي قبل الطباعة:</span>
-            <span className="font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-sm font-black border border-emerald-200">
+            <span className="font-mono text-brand-700 bg-brand-50 px-2 py-0.5 rounded text-sm font-black border border-brand-200">
               {contract.contractNumber}
             </span>
           </h3>

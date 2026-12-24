@@ -152,7 +152,7 @@ export const ReportsPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <BarChart3 className="w-7 h-7 text-emerald-600" />
+            <BarChart3 className="w-7 h-7 text-brand-600" />
             <span>التقارير والإحصائيات الشاملة</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -186,7 +186,7 @@ export const ReportsPage: React.FC = () => {
           onClick={() => setActiveTab('contracts')}
           className={`pb-3 px-3 transition-colors border-b-2 flex items-center gap-2 ${
             activeTab === 'contracts'
-              ? 'border-emerald-600 text-emerald-800'
+              ? 'border-brand-600 text-brand-800'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -198,7 +198,7 @@ export const ReportsPage: React.FC = () => {
           onClick={() => setActiveTab('revenues')}
           className={`pb-3 px-3 transition-colors border-b-2 flex items-center gap-2 ${
             activeTab === 'revenues'
-              ? 'border-emerald-600 text-emerald-800'
+              ? 'border-brand-600 text-brand-800'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -210,7 +210,7 @@ export const ReportsPage: React.FC = () => {
           onClick={() => setActiveTab('customers')}
           className={`pb-3 px-3 transition-colors border-b-2 flex items-center gap-2 ${
             activeTab === 'customers'
-              ? 'border-emerald-600 text-emerald-800'
+              ? 'border-brand-600 text-brand-800'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -226,7 +226,7 @@ export const ReportsPage: React.FC = () => {
             <select
               value={typeId}
               onChange={(e) => setTypeId(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand-500"
             >
               <option value="">كافة أنواع العقود</option>
               {contractTypes.map((t) => (
@@ -239,7 +239,7 @@ export const ReportsPage: React.FC = () => {
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand-500"
             >
               <option value="">كافة الحالات</option>
               <option value="ACTIVE">النشطة فقط</option>
@@ -253,7 +253,7 @@ export const ReportsPage: React.FC = () => {
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand-500"
               title="تاريخ البداية من"
             />
 
@@ -261,14 +261,14 @@ export const ReportsPage: React.FC = () => {
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand-500"
               title="تاريخ النهاية إلى"
             />
 
             <select
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-emerald-500"
+              className="rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-brand-500"
             >
               <option value="">كافة طرق السداد</option>
               <option value="CASH">نقداً</option>
@@ -290,7 +290,7 @@ export const ReportsPage: React.FC = () => {
             </Card>
             <Card bodyClassName="p-4 text-center">
               <span className="text-xs text-slate-500 font-bold">إجمالي قيمة العقود</span>
-              <p className="text-2xl font-black text-emerald-700 mt-1">
+              <p className="text-2xl font-black text-brand-700 mt-1">
                 {formatCurrency(contractsData.totalAmount)}
               </p>
             </Card>
@@ -309,7 +309,7 @@ export const ReportsPage: React.FC = () => {
           <>
             <Card bodyClassName="p-4 text-center">
               <span className="text-xs text-slate-500 font-bold">إجمالي الإيرادات المحققة</span>
-              <p className="text-2xl font-black text-emerald-700 mt-1">
+              <p className="text-2xl font-black text-brand-700 mt-1">
                 {formatCurrency(revenuesData.totalRevenue)}
               </p>
             </Card>
@@ -335,7 +335,7 @@ export const ReportsPage: React.FC = () => {
             </Card>
             <Card bodyClassName="p-4 text-center">
               <span className="text-xs text-slate-500 font-bold">عملاء نشطون بعقود</span>
-              <p className="text-2xl font-black text-emerald-700 mt-1">
+              <p className="text-2xl font-black text-success-700 mt-1">
                 {customersData.customers.filter((c: any) => c.activeContracts > 0).length}
               </p>
             </Card>
@@ -371,7 +371,7 @@ export const ReportsPage: React.FC = () => {
                     const b = getStatusBadge(c.status);
                     return (
                       <tr key={c.id} className="hover:bg-slate-50/60">
-                        <td className="py-3 px-4 font-mono font-bold text-emerald-800">{c.contractNumber}</td>
+                        <td className="py-3 px-4 font-mono font-bold text-brand-800">{c.contractNumber}</td>
                         <td className="py-3 px-4 font-bold text-slate-900">{c.customer?.fullName}</td>
                         <td className="py-3 px-4 font-semibold text-slate-800">{c.contractType?.name}</td>
                         <td className="py-3 px-4 text-slate-600">{formatDate(c.issueDate)}</td>
@@ -406,10 +406,10 @@ export const ReportsPage: React.FC = () => {
                 <tbody className="divide-y divide-slate-100">
                   {revenuesData.contracts.map((c: any) => (
                     <tr key={c.id} className="hover:bg-slate-50/60">
-                      <td className="py-3 px-4 font-mono font-bold text-emerald-800">{c.contractNumber}</td>
+                      <td className="py-3 px-4 font-mono font-bold text-brand-800">{c.contractNumber}</td>
                       <td className="py-3 px-4 font-bold text-slate-900">{c.customer?.fullName}</td>
                       <td className="py-3 px-4 text-slate-800">{c.contractType?.name}</td>
-                      <td className="py-3 px-4 font-black text-emerald-800">{formatCurrency(c.totalAmount)}</td>
+                      <td className="py-3 px-4 font-black text-brand-800">{formatCurrency(c.totalAmount)}</td>
                       <td className="py-3 px-4 font-semibold text-slate-700">{getPaymentMethodLabel(c.paymentMethod)}</td>
                       <td className="py-3 px-4 text-slate-600">{formatDate(c.startDate)}</td>
                     </tr>
@@ -435,13 +435,13 @@ export const ReportsPage: React.FC = () => {
                 <tbody className="divide-y divide-slate-100">
                   {customersData.customers.map((c: any) => (
                     <tr key={c.id} className="hover:bg-slate-50/60">
-                      <td className="py-3 px-4 font-mono font-bold text-emerald-800">{c.customerNumber}</td>
+                      <td className="py-3 px-4 font-mono font-bold text-brand-800">{c.customerNumber}</td>
                       <td className="py-3 px-4 font-bold text-slate-900">{c.fullName}</td>
                       <td className="py-3 px-4 font-mono text-slate-700" dir="ltr">{c.phone}</td>
                       <td className="py-3 px-4 font-mono text-slate-600">{c.nationalId || '—'}</td>
                       <td className="py-3 px-4 text-slate-700">{c.governorate || '—'}</td>
                       <td className="py-3 px-4 text-center font-bold text-slate-800">{c.totalContracts}</td>
-                      <td className="py-3 px-4 text-center font-bold text-emerald-700">{c.activeContracts}</td>
+                      <td className="py-3 px-4 text-center font-bold text-success-700">{c.activeContracts}</td>
                       <td className="py-3 px-4 font-black text-slate-900">{formatCurrency(c.totalSpend)}</td>
                     </tr>
                   ))}

@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
-import { FileCheck2, Lock, User as UserIcon, Eye, EyeOff, ShieldCheck, Sparkles, Play, Info } from 'lucide-react';
+import { Lock, User as UserIcon, Eye, EyeOff, ShieldCheck, Sparkles, Play, Info } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
+import { BrandMark } from '../../components/ui/BrandMark';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -48,40 +49,38 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-right font-cairo">
+    <div className="min-h-screen bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-right font-cairo">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center px-4">
         {/* Brand Icon */}
-        <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-tr from-slate-900 to-slate-800 flex items-center justify-center text-amber-400 shadow-xl shadow-black/50 mb-4 border border-amber-500/40">
-          <FileCheck2 className="w-9 h-9 text-amber-400" />
-        </div>
+        <BrandMark className="mx-auto h-24 text-gold-400 mb-4" />
 
         <h1 className="text-3xl font-black text-white tracking-tight">
-          منصة <span className="text-amber-400">مِيثَاق</span> <span className="text-xl font-bold text-slate-300">MITHAQ</span>
+          منصة <span className="text-gold-400">مِيثَاق</span> <span className="text-xl font-bold text-brand-100">MITHAQ</span>
         </h1>
-        <p className="mt-2 text-sm text-slate-300 font-medium">
+        <p className="mt-2 text-sm text-brand-100 font-medium">
           مِيثَاق — منصة إدارة العقود والحلول القانونية الذكية
         </p>
 
         {/* Demo Notice Badge */}
-        <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-amber-500/30 text-amber-300 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+        <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-950/60 border border-gold-500/40 text-gold-300 text-xs font-semibold">
+          <Sparkles className="w-3.5 h-3.5 text-gold-400" />
           <span>هذه نسخة تجريبية من منصة مِيثَاق (MITHAQ)</span>
         </div>
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <div className="bg-white/95 backdrop-blur-md py-8 px-6 shadow-modal rounded-3xl sm:px-10 border border-slate-100">
+        <div className="bg-white py-8 px-6 shadow-modal rounded-3xl sm:px-10 border border-slate-100">
           
           {/* Quick Demo Access Card */}
-          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-emerald-100/70 border border-emerald-200">
+          <div className="mb-6 p-4 rounded-2xl bg-brand-50 border border-brand-200">
             <div className="flex items-start justify-between gap-3 mb-3">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-emerald-600 text-white shadow-sm">
+                <div className="p-2 rounded-xl bg-brand-600 text-white shadow-sm">
                   <Play className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-emerald-950">استكشاف النسخة التجريبية (Demo)</h3>
-                  <p className="text-[11px] text-emerald-700">دخول فوري بحساب العرض التجريبي للاطلاع الكامل</p>
+                  <h3 className="text-xs font-bold text-brand-950">استكشاف النسخة التجريبية (Demo)</h3>
+                  <p className="text-[11px] text-brand-700">دخول فوري بحساب العرض التجريبي للاطلاع الكامل</p>
                 </div>
               </div>
             </div>
@@ -93,7 +92,7 @@ export const LoginPage: React.FC = () => {
               onClick={handleDemoLogin}
               isLoading={isDemoLoading}
               icon={<Play className="w-4 h-4" />}
-              className="w-full font-bold shadow-emerald-600/25 justify-center"
+              className="w-full font-bold justify-center"
             >
               دخول النسخة التجريبية مباشرة
             </Button>
@@ -109,8 +108,8 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {errorMsg && (
-            <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-rose-500 shrink-0" />
+            <div className="mb-5 p-3.5 rounded-xl bg-danger-50 border border-danger-200 text-danger-700 text-xs font-bold flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-danger-500 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -130,7 +129,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white pr-10 pl-3.5 py-2.5 text-sm transition-all focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="w-full rounded-xl border border-slate-200 bg-white pr-10 pl-3.5 py-2.5 text-sm transition-all focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
                   placeholder="اسم المستخدم"
                 />
               </div>
@@ -148,7 +147,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white pr-10 pl-10 py-2.5 text-sm transition-all focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="w-full rounded-xl border border-slate-200 bg-white pr-10 pl-10 py-2.5 text-sm transition-all focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
                   placeholder="••••••••"
                 />
                 <button
