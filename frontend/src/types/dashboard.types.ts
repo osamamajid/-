@@ -8,6 +8,7 @@ export interface DashboardStats {
     activeContracts: number;
     expiredContracts: number;
     draftContracts: number;
+    pendingApproval: number;
     totalCustomers: number;
     activeTotalRevenue: number;
     expiringSoon: {

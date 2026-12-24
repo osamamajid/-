@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 import { Contract } from '../../types/contract.types';
-import { formatCurrency, formatDate, getPaymentMethodLabel } from '../../utils/formatters';
+import { formatCurrency, formatDate, getPaymentMethodLabel, getStatusBadge } from '../../utils/formatters';
+import { isApproved } from '../../utils/contractStatus';
 import { ShieldCheck, Award } from 'lucide-react';
 
 interface ContractDocumentProps {
@@ -19,6 +21,16 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
   const companyAddress = settings.company_address || 'العراق - بغداد';
   const footerText = settings.contract_footer_text || 'وثيقة رسمية معتمدة صادرة إلكترونياً عبر منصة مِيثَاق لإدارة العقود';
 
+  const approved = isApproved(contract.status);
+  const siteUrl = (settings.public_site_url || window.location.origin).replace(/\/+$/, '');
+  const verifyUrl =
+    approved && contract.verifyToken ? `${siteUrl}/verify/${contract.verifyToken}?h=${contract.fingerprint}` : '';
+  const [qr, setQr] = useState('');
+  useEffect(() => {
+    setQr('');
+    if (verifyUrl) QRCode.toDataURL(verifyUrl, { margin: 1, width: 240 }).then(setQr).catch(console.error);
+  }, [verifyUrl]);
+
   // تجميع الحقول بحسب الأقسام
   const fields = contract.fields || [];
   const partiesFields = fields.filter((f) => f.section === 'parties');
@@ -27,7 +39,13 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
   const termsFields = fields.filter((f) => f.section === 'terms');
 
   return (
-    <div className="printable-document bg-white text-slate-900 font-cairo max-w-[210mm] mx-auto p-8 sm:p-12 border border-slate-200 shadow-sm print:border-none print:shadow-none print:p-0">
+    <div className="printable-document relative bg-white text-slate-900 font-cairo max-w-[210mm] mx-auto p-8 sm:p-12 border border-slate-200 shadow-sm print:border-none print:shadow-none print:p-0">
+      {!approved && (
+        <div className="draft-watermark" aria-hidden="true">
+          {contract.status === 'CANCELLED' ? 'ملغي' : 'غير معتمد'}
+        </div>
+      )}
+
       {/* 1. Official Header */}
       <div className="border-b-2 border-slate-900 pb-5 mb-6">
         <div className="flex items-center justify-between">
@@ -202,7 +220,7 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
           <div>
             <span className="text-slate-600 block text-[11px] font-semibold">حالة السريان:</span>
             <span className="text-sm font-bold text-slate-800">
-              ساري ومعتمد
+              {getStatusBadge(contract.status).label}
             </span>
           </div>
 
@@ -214,6 +232,20 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
           ))}
         </div>
       </div>
+
+      {!!contract.installments?.length && (
+        <div className="mb-6">
+          <h3 className="mb-3 pb-1 border-b border-slate-200 text-slate-900 font-bold text-sm">جدول الدفعات</h3>
+          <div className="grid grid-cols-2 gap-x-6 text-xs">
+            {contract.installments.map((i) => (
+              <div key={i.sequence} className="flex justify-between py-1.5 border-b border-slate-100 page-break-inside-avoid">
+                <span>{i.sequence}. {formatDate(i.dueDate)}</span>
+                <span className="font-bold">{formatCurrency(i.amount)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 7. Terms & Conditions (الشروط والأحكام) */}
       <div className="mb-8 page-break-inside-avoid">
@@ -250,12 +282,12 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
             <p className="font-bold text-slate-900">توقيع الطرف الأول</p>
             <p className="text-[11px] text-slate-500 font-medium">{companyName}</p>
             <div className="h-16 flex items-end justify-center border-b border-dashed border-slate-300 pb-1">
-              <span className="text-slate-400 text-[11px] italic font-serif">معتمد رسمياً</span>
+              {approved && <span className="text-slate-400 text-[11px] italic font-serif">معتمد رسمياً</span>}
             </div>
           </div>
 
           {/* ختم الشركة الرسمي */}
-          <div className="flex flex-col items-center justify-center">
+          <div className={`flex flex-col items-center justify-center ${approved ? '' : 'invisible'}`}>
             <div className="w-20 h-20 rounded-full border-2 border-dashed border-emerald-700/60 flex flex-col items-center justify-center p-1 text-emerald-800/80 transform rotate-[-8deg] bg-emerald-50/20">
               <span className="text-[8px] font-black uppercase tracking-wider">مكتب العقود الرسمي</span>
               <ShieldCheck className="w-6 h-6 my-0.5" />
@@ -274,6 +306,17 @@ export const ContractDocument: React.FC<ContractDocumentProps> = ({
           </div>
         </div>
       </div>
+
+      {qr && (
+        <div className="mt-8 flex items-center gap-4 page-break-inside-avoid text-[11px] text-slate-600">
+          <img src={qr} alt="رمز التحقق من العقد" className="w-24 h-24 shrink-0" />
+          <div>
+            <p className="font-bold text-slate-900">للتحقق من هذه النسخة امسح الرمز بكاميرا الهاتف</p>
+            <p>تظهر لك بيانات العقد المحفوظة لتقارنها بهذه الورقة.</p>
+            <p className="font-mono mt-1" dir="ltr">{contract.fingerprint}</p>
+          </div>
+        </div>
+      )}
 
       {/* 9. Official Document Footer */}
       <div className="mt-10 pt-4 border-t border-slate-200 text-[10px] text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">

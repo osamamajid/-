@@ -34,6 +34,21 @@
   display: none;
 }
 
+/* علامة على العقد غير المعتمد */
+.draft-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  transform: rotate(-30deg);
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgb(225 29 72 / 0.18);
+}
+
 /* Print Optimization for Official A4 Documents */
 @media print {
   @page {
@@ -78,6 +93,11 @@
     border: none !important;
     padding: 0 !important;
     margin: 0 !important;
+  }
+
+  /* تتكرر على كل صفحة مطبوعة */
+  .draft-watermark {
+    position: fixed;
   }
 
   .page-break-inside-avoid {

@@ -11,6 +11,7 @@ import { Textarea } from '../../components/ui/Textarea';
 import { DynamicFieldsForm } from '../../components/contracts/DynamicFieldsForm';
 import { ContractPreviewModal } from '../../components/contracts/ContractPreviewModal';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
+import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { validateFieldValue } from '../../utils/contractFieldValidation';
 import {
@@ -29,6 +30,8 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const { success, error } = useToast();
+  const { hasPermission } = useAuth();
+  const canApprove = hasPermission('contracts:approve');
 
   const [contractTypes, setContractTypes] = useState<ContractType[]>([]);
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -221,8 +224,13 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
         res = await api.post('/contracts', payload);
         if (res.data.success) {
           success(`تم إنشاء العقد بنجاح برقم: ${res.data.data.contractNumber}`);
-          setCreatedContract(res.data.data);
-          setIsPreviewOpen(true);
+          // العقد غير المعتمد لا يُطبع، فتُفتح صفحته لإكمال الدفعات والمرفقات
+          if (res.data.data.status === 'ACTIVE') {
+            setCreatedContract(res.data.data);
+            setIsPreviewOpen(true);
+          } else {
+            navigate(`/contracts/${res.data.data.id}`);
+          }
         }
       }
     } catch (err: any) {
@@ -367,7 +375,9 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
             <Select
               label="حالة العقد الأولية"
               options={[
-                { value: 'ACTIVE', label: 'فعال ومعتمد مباشرة' },
+                canApprove
+                  ? { value: 'ACTIVE', label: 'فعال ومعتمد مباشرة' }
+                  : { value: 'ACTIVE', label: 'إرسال إلى المدير للاعتماد' },
                 { value: 'DRAFT', label: 'حفظ كمسودة للمراجعة' },
               ]}
               value={status}
@@ -425,7 +435,7 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
               icon={<Save className="w-4 h-4" />}
               className="font-bold shadow-emerald-600/30"
             >
-              {mode === 'edit' ? 'حفظ التعديلات' : 'حفظ العقد ومعاينة الوثيقة الرسمية'}
+              {mode === 'edit' ? 'حفظ التعديلات' : status === 'DRAFT' ? 'حفظ المسودة' : canApprove ? 'حفظ العقد ومعاينة الوثيقة الرسمية' : 'حفظ وإرسال للاعتماد'}
             </Button>
           </div>
         </div>
@@ -436,7 +446,7 @@ export const CreateContractPage: React.FC<{ mode?: 'create' | 'edit' }> = ({ mod
         isOpen={isPreviewOpen}
         onClose={() => {
           setIsPreviewOpen(false);
-          navigate('/contracts');
+          navigate(createdContract ? `/contracts/${createdContract.id}` : '/contracts');
         }}
         contract={createdContract}
         settings={settings}

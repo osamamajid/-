@@ -93,10 +93,8 @@ export const DashboardPage: React.FC = () => {
   }
 
   const kpis = stats?.kpis;
-  const expiringTotal =
-    (kpis?.expiringSoon.within7Days || 0) +
-    (kpis?.expiringSoon.within15Days || 0) +
-    (kpis?.expiringSoon.within30Days || 0);
+  // عدد 30 يوماً يشمل ما ينتهي خلال 7 و15 يوماً، فلا تُجمع الأعداد
+  const expiringTotal = kpis?.expiringSoon.within30Days || 0;
 
   return (
     <div className="space-y-8">
@@ -124,6 +122,15 @@ export const DashboardPage: React.FC = () => {
         )}
       </div>
 
+      {hasPermission('contracts:approve') && !!kpis?.pendingApproval && (
+        <div className="p-4 rounded-2xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-bold text-sky-900">عقود بانتظار اعتمادك: {kpis.pendingApproval}</p>
+          <Button size="sm" variant="secondary" onClick={() => navigate('/contracts?status=PENDING_APPROVAL')}>
+            مراجعتها
+          </Button>
+        </div>
+      )}
+
       {/* 2. Expiry Alerts Notification Banner */}
       {expiringTotal > 0 && (
         <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-50 via-amber-100/60 to-rose-50 border border-amber-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -133,20 +140,16 @@ export const DashboardPage: React.FC = () => {
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">
-                تنبيه انتهاء العقود: يوجد <span className="text-rose-600">{expiringTotal}</span> عقود تقترب من موعد الانتهاء
+                عقود تنتهي خلال 30 يوماً: <span className="text-rose-600">{expiringTotal}</span>
               </h3>
               <p className="text-xs text-slate-600 mt-1">
                 منها{' '}
                 <span className="font-black text-rose-700">
-                  {kpis?.expiringSoon.within7Days} عقود خلال 7 أيام
+                  {kpis?.expiringSoon.within15Days} خلال 15 يوماً
                 </span>
-                ، و{' '}
-                <span className="font-bold text-amber-700">
-                  {kpis?.expiringSoon.within15Days} عقود خلال 15 يوماً
-                </span>
-                ، و{' '}
-                <span className="font-bold text-slate-700">
-                  {kpis?.expiringSoon.within30Days} عقود خلال 30 يوماً
+                ، ومن هذه{' '}
+                <span className="font-bold text-rose-700">
+                  {kpis?.expiringSoon.within7Days} خلال 7 أيام
                 </span>
                 .
               </p>

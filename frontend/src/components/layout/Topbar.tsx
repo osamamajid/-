@@ -55,7 +55,10 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const totalExpiring = (alerts?.count7 || 0) + (alerts?.count15 || 0);
+  // قائمة 15 يوماً تشمل قائمة 7 أيام، فلا تُجمعان
+  const totalExpiring = alerts?.count15 || 0;
+  const critical = new Set(alerts?.list7.map((c) => c.id));
+  const laterList = (alerts?.list15 || []).filter((c) => !critical.has(c.id));
 
   const todayStr = new Intl.DateTimeFormat('ar-IQ', {
     weekday: 'long',
@@ -155,12 +158,12 @@ export const Topbar: React.FC<TopbarProps> = ({ setIsMobileOpen, openChangePassw
                   </div>
                 )}
 
-                {alerts?.list15 && alerts.list15.length > 0 && (
+                {laterList.length > 0 && (
                   <div>
                     <p className="text-[11px] font-bold text-amber-600 mb-1 px-1">
                       ⏳ تنتهي خلال 15 يوماً:
                     </p>
-                    {alerts.list15.map((c) => (
+                    {laterList.map((c) => (
                       <div
                         key={c.id}
                         onClick={() => {

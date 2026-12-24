@@ -6,6 +6,7 @@ import { Printer, Download, X } from 'lucide-react';
 import { Contract } from '../../types/contract.types';
 import { ContractDocument } from './ContractDocument';
 import api from '../../config/api';
+import { isApproved } from '../../utils/contractStatus';
 
 interface ContractPreviewModalProps {
   isOpen: boolean;
@@ -33,7 +34,10 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
 
   if (!contract) return null;
 
+  const canPrint = isApproved(contract.status);
+
   const handlePrint = async () => {
+    if (!canPrint) return;
     try {
       // تسجيل العملية في سجل المراجعة
       api.post('/contracts/log-export', {
@@ -66,7 +70,9 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
             </span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            النموذج مهيأ تلقائياً للطباعة A4 والحفظ كـ PDF بوضوح فائق ودعم كامل للغة العربية.
+            {canPrint
+              ? 'النموذج مهيأ تلقائياً للطباعة A4 والحفظ كـ PDF بوضوح فائق ودعم كامل للغة العربية.'
+              : 'هذه معاينة فقط. تتاح الطباعة بعد اعتماد المدير للعقد.'}
           </p>
         </div>
 
@@ -75,6 +81,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
             variant="secondary"
             size="sm"
             onClick={handleExportPDF}
+            disabled={!canPrint}
             icon={<Download className="w-4 h-4" />}
           >
             حفظ كـ PDF
@@ -83,6 +90,7 @@ export const ContractPreviewModal: React.FC<ContractPreviewModalProps> = ({
             variant="primary"
             size="sm"
             onClick={handlePrint}
+            disabled={!canPrint}
             icon={<Printer className="w-4 h-4" />}
           >
             طباعة فورية

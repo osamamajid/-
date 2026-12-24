@@ -40,6 +40,11 @@ services:
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
+      # اختياري: الملخص اليومي على واتساب (docs/WHATSAPP.md)
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_TEMPLATE: ${WHATSAPP_TEMPLATE:-}
+      CRON_SECRET: ${CRON_SECRET:-}
     ports:
       - "5000:5000"
     networks:

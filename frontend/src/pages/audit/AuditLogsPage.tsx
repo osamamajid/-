@@ -101,6 +101,22 @@ export const AuditLogsPage: React.FC = () => {
         return 'إضافة حقل مخصص للقالب';
       case 'CONTRACT_FIELD_DELETE':
         return 'حذف حقل من القالب';
+      case 'CONTRACT_RENEW':
+        return 'تجديد عقد';
+      case 'INSTALLMENTS_SCHEDULE':
+        return 'حفظ جدول الدفعات';
+      case 'PAYMENT_RECORD':
+        return 'تسجيل دفعة';
+      case 'PAYMENT_VOID':
+        return 'إلغاء دفعة';
+      case 'ATTACHMENT_ADD':
+        return 'رفع مرفق';
+      case 'ATTACHMENT_VIEW':
+        return 'فتح مرفق';
+      case 'ATTACHMENT_DELETE':
+        return 'حذف مرفق';
+      case 'WHATSAPP_REMINDER':
+        return 'تذكير واتساب';
       case 'SETTINGS_UPDATE':
         return 'تحديث إعدادات النظام';
       default:

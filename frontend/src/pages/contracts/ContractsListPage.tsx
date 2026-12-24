@@ -13,6 +13,7 @@ import { ContractPreviewModal } from '../../components/contracts/ContractPreview
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 import { formatCurrency, formatDate, getStatusBadge, getPaymentMethodLabel } from '../../utils/formatters';
+import { statusOptions } from '../../utils/contractStatus';
 import {
   Search,
   Plus,
@@ -277,6 +278,7 @@ export const ContractsListPage: React.FC = () => {
             <option value="">جميع الحالات</option>
             <option value="ACTIVE">فعال</option>
             <option value="DRAFT">مسودة</option>
+            <option value="PENDING_APPROVAL">بانتظار الاعتماد</option>
             <option value="EXPIRED">منتهي</option>
             <option value="CANCELLED">ملغي</option>
           </select>
@@ -373,10 +375,9 @@ export const ContractsListPage: React.FC = () => {
                           onChange={(e) => handleStatusChange(c.id, e.target.value)}
                           className={`px-2 py-1 rounded-full text-[10px] font-bold border cursor-pointer focus:outline-none ${badge.className}`}
                         >
-                          <option value="ACTIVE">فعال</option>
-                          <option value="DRAFT">مسودة</option>
-                          <option value="EXPIRED">منتهي</option>
-                          <option value="CANCELLED">ملغي</option>
+                          {statusOptions(c.status, hasPermission('contracts:approve')).map((o) => (
+                            <option key={o.value} value={o.value}>{o.label}</option>
+                          ))}
                         </select>
                       </td>
                       <td className="py-3.5 px-4 text-slate-500 text-[11px]">
@@ -384,6 +385,13 @@ export const ContractsListPage: React.FC = () => {
                       </td>
                       <td className="py-3.5 px-4 text-center">
                         <div className="flex items-center justify-center gap-1.5">
+                          <button
+                            onClick={() => navigate(`/contracts/${c.id}`)}
+                            className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
+                            title="تفاصيل العقد والدفعات والمرفقات"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </button>
                           {/* Preview & Print */}
                           <button
                             onClick={() => handleOpenPreview(c.id)}

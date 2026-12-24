@@ -37,7 +37,8 @@ api.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       // إذا انتهت الجلسة وكان المسار ليس تسجيل الدخول
-      if (!window.location.pathname.includes('/login')) {
+      // صفحة التحقق عامة: جلسة قديمة في المتصفح لا تطرد الزائر منها
+      if (!/^\/(login|verify)/.test(window.location.pathname)) {
         localStorage.removeItem('aqeed_token');
         localStorage.removeItem('aqeed_user');
         window.location.href = '/login?session=expired';

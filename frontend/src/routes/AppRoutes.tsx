@@ -12,6 +12,8 @@ import { TemplateBuilderPage } from '../pages/templates/TemplateBuilderPage';
 import { ReportsPage } from '../pages/reports/ReportsPage';
 import { UsersManagementPage } from '../pages/users/UsersManagementPage';
 import { AuditLogsPage } from '../pages/audit/AuditLogsPage';
+import { FollowUpPage } from '../pages/payments/FollowUpPage';
+import { VerifyPage } from '../pages/verify/VerifyPage';
 import { SettingsPage } from '../pages/settings/SettingsPage';
 
 export const AppRoutes: React.FC = () => {
@@ -19,6 +21,7 @@ export const AppRoutes: React.FC = () => {
     <Routes>
       {/* Public Route */}
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/verify/:token" element={<VerifyPage />} />
 
       {/* Protected Layout */}
       <Route element={<ProtectedRoute />}>
@@ -31,6 +34,8 @@ export const AppRoutes: React.FC = () => {
           <Route path="/contracts/create" element={<CreateContractPage />} />
           <Route path="/contracts/:id/edit" element={<CreateContractPage mode="edit" />} />
           <Route path="/contracts/:id" element={<ContractDetailsPage />} />
+
+          <Route path="/payments" element={<FollowUpPage />} />
 
           {/* Customers */}
           <Route path="/customers" element={<CustomersListPage />} />

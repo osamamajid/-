@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../../config/api';
 import { Contract } from '../../types/contract.types';
 import { Card } from '../../components/ui/Card';
@@ -7,9 +7,15 @@ import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { ContractPreviewModal } from '../../components/contracts/ContractPreviewModal';
+import { InstallmentsCard } from '../../components/contracts/InstallmentsCard';
+import { AttachmentsCard } from '../../components/contracts/AttachmentsCard';
+import { RenewContractModal } from '../../components/contracts/RenewContractModal';
+import { Modal } from '../../components/ui/Modal';
+import { Textarea } from '../../components/ui/Textarea';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 import { formatCurrency, formatDate, getStatusBadge, getPaymentMethodLabel } from '../../utils/formatters';
+import { isApproved, statusOptions } from '../../utils/contractStatus';
 import {
   ArrowRight,
   Printer,
@@ -22,6 +28,9 @@ import {
   Archive,
   RotateCcw,
   Pencil,
+  RefreshCw,
+  Send,
+  Undo2,
 } from 'lucide-react';
 
 export const ContractDetailsPage: React.FC = () => {
@@ -34,6 +43,10 @@ export const ContractDetailsPage: React.FC = () => {
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
+  const [isRenewOpen, setIsRenewOpen] = useState(false);
+  const [isReturnOpen, setIsReturnOpen] = useState(false);
+  const [returnReason, setReturnReason] = useState('');
+  const canApprove = hasPermission('contracts:approve');
 
   useEffect(() => {
     const fetchDetails = async () => {
@@ -53,16 +66,18 @@ export const ContractDetailsPage: React.FC = () => {
     fetchDetails();
   }, [id, error]);
 
-  const handleStatusChange = async (newStatus: string) => {
+  const handleStatusChange = async (newStatus: string, reason?: string) => {
     if (!contract) return;
     try {
-      const res = await api.patch(`/contracts/${contract.id}/status`, { status: newStatus });
+      const res = await api.patch(`/contracts/${contract.id}/status`, { status: newStatus, reason });
       if (res.data.success) {
         success('تم تحديث حالة العقد بنجاح');
-        setContract({ ...contract, status: newStatus as any });
+        setContract(res.data.data);
+        setIsReturnOpen(false);
+        setReturnReason('');
       }
-    } catch {
-      error('فشل تحديث الحالة');
+    } catch (err: any) {
+      error(err.response?.data?.message || 'فشل تحديث الحالة');
     }
   };
 
@@ -87,7 +102,7 @@ export const ContractDetailsPage: React.FC = () => {
     return <LoadingSpinner message="جاري جلب تفاصيل العقد..." size="lg" />;
   }
 
-  if (!contract) {
+  if (!contract || contract.id !== id) {
     return (
       <div className="text-center py-20">
         <h3 className="text-base font-bold text-slate-800">العقد غير موجود</h3>
@@ -130,7 +145,31 @@ export const ContractDetailsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {contract.status === 'PENDING_APPROVAL' && canApprove && (
+            <>
+              <Button size="sm" onClick={() => handleStatusChange('ACTIVE')} icon={<CheckCircle className="w-4 h-4" />}>
+                اعتماد العقد
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => setIsReturnOpen(true)} icon={<Undo2 className="w-4 h-4" />}>
+                إعادته للتعديل
+              </Button>
+            </>
+          )}
+          {contract.status === 'DRAFT' && hasPermission('contracts:edit') && (
+            <Button
+              size="sm"
+              onClick={() => handleStatusChange(canApprove ? 'ACTIVE' : 'PENDING_APPROVAL')}
+              icon={canApprove ? <CheckCircle className="w-4 h-4" /> : <Send className="w-4 h-4" />}
+            >
+              {canApprove ? 'اعتماد العقد' : 'إرسال للاعتماد'}
+            </Button>
+          )}
+          {isApproved(contract.status) && !contract.renewals?.length && hasPermission('contracts:create') && (
+            <Button size="sm" variant="outline" onClick={() => setIsRenewOpen(true)} icon={<RefreshCw className="w-4 h-4" />}>
+              تجديد العقد
+            </Button>
+          )}
           {hasPermission('contracts:edit') && contract.status === 'DRAFT' && (
             <Button
               variant="outline"
@@ -160,10 +199,27 @@ export const ContractDetailsPage: React.FC = () => {
             icon={<Printer className="w-4 h-4" />}
             className="shadow-emerald-600/20"
           >
-            معاينة وطباعة الوثيقة الرسمية
+            {isApproved(contract.status) ? 'معاينة وطباعة الوثيقة الرسمية' : 'معاينة الوثيقة'}
           </Button>
         </div>
       </div>
+
+      {contract.status === 'DRAFT' && contract.rejectionReason && (
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-900">
+          <span className="font-bold">أعاده المدير للتعديل: </span>{contract.rejectionReason}
+        </div>
+      )}
+      {(contract.renewedFrom || !!contract.renewals?.length || contract.approvedBy) && (
+        <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-600">
+          {contract.approvedBy && <span>اعتمده {contract.approvedBy.fullName} في {formatDate(contract.approvedAt)}</span>}
+          {contract.renewedFrom && (
+            <span>تجديد للعقد <Link className="font-bold text-emerald-700" to={`/contracts/${contract.renewedFrom.id}`}>{contract.renewedFrom.contractNumber}</Link></span>
+          )}
+          {contract.renewals?.map((r) => (
+            <span key={r.id}>جُدد بالعقد <Link className="font-bold text-emerald-700" to={`/contracts/${r.id}`}>{r.contractNumber}</Link> ({getStatusBadge(r.status).label})</span>
+          ))}
+        </div>
+      )}
 
       {/* Main Metadata Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -210,15 +266,17 @@ export const ContractDetailsPage: React.FC = () => {
                 onChange={(e) => handleStatusChange(e.target.value)}
                 className="text-xs font-bold rounded-lg border border-slate-200 px-2 py-1 bg-white focus:outline-none"
               >
-                <option value="ACTIVE">فعال</option>
-                <option value="DRAFT">مسودة</option>
-                <option value="EXPIRED">منتهي</option>
-                <option value="CANCELLED">ملغي</option>
+                {statusOptions(contract.status, canApprove).map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
               </select>
             </div>
           )}
         </Card>
       </div>
+
+      <InstallmentsCard key={`installments-${contract.id}`} contract={contract} onChange={(installments) => setContract({ ...contract, installments })} />
+      <AttachmentsCard key={`attachments-${contract.id}`} contract={contract} onChange={(attachments) => setContract({ ...contract, attachments })} />
 
       {/* Dynamic Fields Data */}
       {contract.fields && contract.fields.length > 0 && (
@@ -254,6 +312,14 @@ export const ContractDetailsPage: React.FC = () => {
           </div>
         )}
       </Card>
+
+      <RenewContractModal contract={contract} isOpen={isRenewOpen} onClose={() => setIsRenewOpen(false)} />
+      <Modal isOpen={isReturnOpen} onClose={() => setIsReturnOpen(false)} title="إعادة العقد للتعديل" maxWidth="md">
+        <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleStatusChange('DRAFT', returnReason); }}>
+          <Textarea label="ما المطلوب تعديله؟" required maxLength={1000} value={returnReason} onChange={(e) => setReturnReason(e.target.value)} />
+          <Button type="submit" className="w-full">إعادة للموظف</Button>
+        </form>
+      </Modal>
 
       {/* Contract Preview Modal */}
       <ContractPreviewModal

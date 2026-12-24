@@ -22,7 +22,11 @@ export const SettingsPage: React.FC = () => {
     default_currency: 'IQD',
     expiry_alert_days: '30,15,7',
     contract_footer_text: '',
+    office_whatsapp: '',
+    public_site_url: '',
   });
+  const [whatsappConfigured, setWhatsappConfigured] = useState(false);
+  const [isTesting, setIsTesting] = useState(false);
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -33,6 +37,7 @@ export const SettingsPage: React.FC = () => {
         const res = await api.get('/settings');
         if (res.data.success && res.data.data.settingsMap) {
           setSettings((prev) => ({ ...prev, ...res.data.data.settingsMap }));
+          setWhatsappConfigured(!!res.data.data.whatsappConfigured);
         }
       } catch {
         error('فشل جلب إعدادات النظام');
@@ -59,6 +64,19 @@ export const SettingsPage: React.FC = () => {
       error('فشل حفظ التعديلات');
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleTestWhatsapp = async () => {
+    setIsTesting(true);
+    try {
+      const { data } = (await api.post('/payments/reminders/test')).data;
+      if (data.sent) success('أُرسل الملخص، تحقق من واتساب');
+      else error(data.reason);
+    } catch (err: any) {
+      error(err.response?.data?.message || 'تعذر إرسال الرسالة');
+    } finally {
+      setIsTesting(false);
     }
   };
 
@@ -192,6 +210,39 @@ export const SettingsPage: React.FC = () => {
             value={settings.expiry_alert_days}
             onChange={(e) => handleChange('expiry_alert_days', e.target.value)}
             helperText="الافتراضي: 30,15,7 (لإظهار التنبيهات قبل شهر، 15 يوماً، وأسبوع من الانتهاء)"
+          />
+        </Card>
+
+        <Card title="الملخص اليومي على واتساب" subtitle="رسالة صباحية بعدد الأقساط المتأخرة والقريبة والعقود التي تنتهي">
+          <div className="space-y-4">
+            <Input
+              label="رقم واتساب المكتب"
+              dir="ltr"
+              placeholder="0770 123 4567"
+              value={settings.office_whatsapp}
+              onChange={(e) => handleChange('office_whatsapp', e.target.value)}
+            />
+            {whatsappConfigured ? (
+              <Button type="button" variant="outline" size="sm" isLoading={isTesting} onClick={handleTestWhatsapp}>
+                إرسال رسالة تجريبية إلى الرقم المحفوظ
+              </Button>
+            ) : (
+              <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                الإرسال الآلي متوقف حتى يُربط حساب واتساب للأعمال على الخادم. التذكير اليدوي من صفحة «الدفعات والتذكيرات» يعمل الآن.
+              </p>
+            )}
+          </div>
+        </Card>
+
+        <Card title="رمز التحقق المطبوع" subtitle="العنوان الذي يفتحه رمز QR على العقد">
+          <Input
+            label="رابط الموقع العام"
+            type="url"
+            dir="ltr"
+            placeholder="https://example.com"
+            value={settings.public_site_url}
+            onChange={(e) => handleChange('public_site_url', e.target.value)}
+            helperText={`اتركه فارغاً لاستعمال العنوان الحالي: ${window.location.origin}`}
           />
         </Card>
 

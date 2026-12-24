@@ -12,6 +12,7 @@ import {
   LogOut,
   FileCheck2,
   ChevronLeft,
+  Wallet,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -37,6 +38,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, setIsMobileOpen 
       icon: FileText,
       show: true,
       tourId: 'contracts',
+    },
+    {
+      label: 'الدفعات والتذكيرات',
+      to: '/payments',
+      icon: Wallet,
+      show: true,
     },
     {
       label: 'العملاء',

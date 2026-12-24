@@ -43,12 +43,27 @@ export const getStatusBadge = (status: string) => {
       return { label: 'فعال', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
     case 'DRAFT':
       return { label: 'مسودة', className: 'bg-amber-50 text-amber-700 border-amber-200' };
+    case 'PENDING_APPROVAL':
+      return { label: 'بانتظار الاعتماد', className: 'bg-sky-50 text-sky-700 border-sky-200' };
     case 'EXPIRED':
       return { label: 'منتهي', className: 'bg-rose-50 text-rose-700 border-rose-200' };
     case 'CANCELLED':
       return { label: 'ملغي', className: 'bg-slate-100 text-slate-700 border-slate-300' };
     default:
       return { label: status, className: 'bg-slate-50 text-slate-600 border-slate-200' };
+  }
+};
+
+export const getInstallmentBadge = (state: string) => {
+  switch (state) {
+    case 'PAID':
+      return { label: 'مدفوع', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+    case 'OVERDUE':
+      return { label: 'متأخر', className: 'bg-rose-50 text-rose-700 border-rose-200' };
+    case 'PARTIAL':
+      return { label: 'مدفوع جزئياً', className: 'bg-amber-50 text-amber-700 border-amber-200' };
+    default:
+      return { label: 'قادم', className: 'bg-slate-50 text-slate-600 border-slate-200' };
   }
 };
 

@@ -245,6 +245,7 @@ export const ReportsPage: React.FC = () => {
               <option value="ACTIVE">النشطة فقط</option>
               <option value="EXPIRED">المنتهية فقط</option>
               <option value="DRAFT">المسودات فقط</option>
+              <option value="PENDING_APPROVAL">بانتظار الاعتماد فقط</option>
               <option value="CANCELLED">الملغاة فقط</option>
             </select>
 
